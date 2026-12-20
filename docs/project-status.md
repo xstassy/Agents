@@ -3,7 +3,7 @@
 ## RELEASE 0.2A — функциональный прогресс
 
 - Добавлены keyboard-accessible matching dropdown controls, проверки matching pair mappings, подписка на `visibilitychange`/`pagehide` с auto-pause/resume (manual pause не должна auto-resume), проверка незавершённой сессии и действия «Продолжить / Начать новую / Завершить».
-- История получила «Показать ещё» до сохранённого лимита; добавлен integration test: завершение → история → повтор новой сессией → сохранение второй записи без изменения первой.
+- История получила «Показать ещё» без искусственного лимита записей; добавлен integration test: завершение → история → повтор новой сессией → сохранение второй записи без изменения первой.
 - Экспортные пакеты теперь отклоняют неизвестную schemaVersion; validator понимает пары сопоставления. Настроены Playwright E2E тест и GitHub CI шаги.
 - `npm test`: 33/33; `npm run build`: прошёл; `npm run content:validate`: 17 структурных вопросов. Playwright тест здесь не запустился: нет Chromium binary, а `npx playwright install chromium` не смог скачать его (`cdn.playwright.dev`, TLS ECONNRESET в sandbox). CI-configured E2E is therefore NOT RUN locally.
 
