@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A/Bility question",
+  "type": "object",
+  "required": ["id", "version", "skillId", "category", "topic", "subtopic", "level", "difficulty", "type", "question", "options", "correctAnswers", "explanation", "optionExplanations", "hint", "typicalError", "relatedTheory", "sources", "estimatedSeconds", "reviewStatus", "verifiedAt"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "version":{"type":"integer","minimum":1},"skillId":{"type":"string","minLength":2},
+    "category":{"type":"string"},"topic":{"type":"string"},"subtopic":{"type":"string"},
+    "level":{"enum":["intern","junior","junior-plus","middle","middle-plus","senior"]},
+    "difficulty":{"type":"integer","minimum":1,"maximum":5},
+    "type":{"enum":["single-choice","multiple-choice","true-false","numeric","short-text","fill-blank","matching","ordering","code-output","code-error"]},
+    "question":{"type":"string","minLength":10},"options":{"type":"array","items":{"type":"object","required":["id","text"],"properties":{"id":{"type":"string"},"text":{"type":"string"}},"additionalProperties":false}},
+    "correctAnswers":{"type":"array","items":{"type":"string"}},"explanation":{"type":"string","minLength":20},
+    "optionExplanations":{"type":"object"},"hint":{"type":"string"},"typicalError":{"type":"string"},"relatedTheory":{"type":"array","items":{"type":"string"}},
+    "sources":{"type":"array","items":{"type":"object","required":["title","url"],"properties":{"title":{"type":"string"},"url":{"type":"string","format":"uri"}}}},
+    "dialect":{"type":"string"},"estimatedSeconds":{"type":"integer","minimum":1},"reviewStatus":{"enum":["verified","pending","draft","needs-update","rejected","archived"]},"verifiedAt":{"type":"string","format":"date"}
+  },"additionalProperties":true
+}

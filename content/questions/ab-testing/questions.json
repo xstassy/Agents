@@ -1,0 +1,211 @@
+[
+  {
+    "id": "ab-srm-001",
+    "version": 1,
+    "language": "ru",
+    "category": "ab-testing",
+    "topic": "sample-ratio-mismatch",
+    "level": "middle",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "В эксперименте планировали распределение 50/50, но получили 70/30. Какой первый шаг корректнее?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Сразу сравнить конверсию и объявить победителя"
+      },
+      {
+        "id": "b",
+        "text": "Проверить SRM и причины нарушения назначения/логирования до интерпретации эффекта"
+      },
+      {
+        "id": "c",
+        "text": "Удалить лишних пользователей из большей группы случайным образом после просмотра результата"
+      },
+      {
+        "id": "d",
+        "text": "Увеличить MDE постфактум"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Сильное отклонение от ожидаемого распределения (SRM) сигнализирует о возможной проблеме назначения, экспозиции или логирования. Сначала диагностируют данные и реализацию, а не трактуют эффект.",
+    "optionExplanations": {
+      "a": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "b": "Верный вариант.",
+      "c": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Сначала проверь корректность данных эксперимента.",
+    "sources": [
+      {
+        "title": "Microsoft Experimentation Platform — SRM",
+        "url": "https://www.microsoft.com/en-us/research/articles/alerting-in-microsofts-experimentation-platform-exp/"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "ab-testing.sample-ratio-mismatch",
+    "subtopic": "Sample Ratio Mismatch",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "ab-testing-design"
+    ]
+  },
+  {
+    "id": "ab-test-randomization-unit-001",
+    "version": 1,
+    "language": "ru",
+    "category": "ab-testing",
+    "topic": "experiment-design",
+    "subtopic": "Randomization unit",
+    "skillId": "abtesting.randomization.unit",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "single-choice",
+    "question": "В приложении пользователь может создавать много сессий и менять устройство. Эксперимент меняет долгосрочное поведение пользователя. Какую единицу рандомизации обычно следует рассмотреть первой, чтобы снизить перетекание вариантов между сессиями?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Отдельную страницу просмотра"
+      },
+      {
+        "id": "b",
+        "text": "Пользователя с устойчивым назначением варианта"
+      },
+      {
+        "id": "c",
+        "text": "Каждый клик независимо"
+      },
+      {
+        "id": "d",
+        "text": "День календаря независимо для каждого пользователя"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Если воздействие влияет на повторное поведение, стабильное назначение по пользователю обычно предотвращает смену вариантов между его сессиями. Конкретная единица зависит от интерференции и дизайна эксперимента.",
+    "optionExplanations": {
+      "a": "Разные страницы одного пользователя могут получить разные варианты.",
+      "b": "Согласуется с долгосрочным эффектом и устойчивостью экспозиции.",
+      "c": "Сессии одного человека перемешают варианты и нарушат дизайн.",
+      "d": "Назначение будет меняться со временем у одного пользователя."
+    },
+    "hint": "Подумай, на каком объекте ожидается перенос эффекта между сессиями.",
+    "typicalError": "Выбирать единицу только по удобству логирования, игнорируя интерференцию.",
+    "relatedTheory": [
+      "ab-testing-design"
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Research: experimentation platform alerting and SRM",
+        "url": "https://www.microsoft.com/en-us/research/articles/alerting-in-microsofts-experimentation-platform-exp/"
+      }
+    ],
+    "estimatedSeconds": 65,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "ab-mde-distinguish-001",
+    "version": 1,
+    "language": "ru",
+    "category": "ab-testing",
+    "topic": "power-and-mde",
+    "subtopic": "MDE vs practical significance",
+    "skillId": "abtesting.mde.practical-threshold",
+    "level": "middle-plus",
+    "difficulty": 4,
+    "type": "multiple-choice",
+    "question": "MDE задан как +2% relative lift при α=0.05 и power=80%. Какие утверждения верны? Выбери все корректные.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Это эффект, на который ориентирован расчёт мощности при заданных предпосылках"
+      },
+      {
+        "id": "b",
+        "text": "Это гарантированная величина эффекта, если тест значим"
+      },
+      {
+        "id": "c",
+        "text": "MDE автоматически равен минимально полезному для бизнеса эффекту"
+      },
+      {
+        "id": "d",
+        "text": "MDE нужно отличать от практического decision threshold"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "MDE используется в планировании обнаруживаемого эффекта с заданной мощностью и предпосылками. Это не гарантированный результат и не автоматически бизнес-порог полезности.",
+    "optionExplanations": {
+      "a": "Верно: MDE входит в расчёт размера выборки/мощности.",
+      "b": "Реальная оценка может быть меньше или больше, а значимость зависит от данных.",
+      "c": "Практический порог задаётся бизнес-контекстом отдельно.",
+      "d": "Статистическая обнаружимость и практическая ценность — разные решения."
+    },
+    "hint": "Раздели параметр планирования дизайна и критерий решения бизнеса.",
+    "typicalError": "Подменять MDE гарантией эффекта или порогом полезности.",
+    "relatedTheory": [
+      "ab-mde-power"
+    ],
+    "sources": [
+      {
+        "title": "NIST power and sample size handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc2.htm"
+      }
+    ],
+    "estimatedSeconds": 65,
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "ab-peeking-invalid-claim-001",
+    "version": 1,
+    "language": "ru",
+    "category": "ab-testing",
+    "topic": "experiment-monitoring",
+    "subtopic": "Repeated significance checking",
+    "skillId": "abtesting.monitoring.peeking",
+    "level": "senior",
+    "difficulty": 4,
+    "type": "true-false",
+    "question": "Если каждый день проверять обычный p-value и остановить эксперимент при первом p<0.05, номинальная ошибка первого рода обычного фиксированного горизонта автоматически сохраняется.",
+    "options": [
+      {
+        "id": "true",
+        "text": "Верно"
+      },
+      {
+        "id": "false",
+        "text": "Неверно"
+      }
+    ],
+    "correctAnswers": [
+      "false"
+    ],
+    "explanation": "Многократное необусловленное тестирование с остановкой при значимости меняет вероятностные свойства фиксированного теста и может увеличить false-positive rate. Нужен заранее заданный горизонт или валидный sequential design.",
+    "optionExplanations": {
+      "true": "Это игнорирует влияние повторного просмотра и правила остановки.",
+      "false": "Верно: правила мониторинга должны учитываться в статистическом дизайне."
+    },
+    "hint": "Сравни фиксированный горизонт с правилом остановки при пересечении порога.",
+    "typicalError": "Считать каждый ежедневный тест независимым фиксированным экспериментом.",
+    "relatedTheory": [
+      "ab-testing-design"
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Research: experimentation platform and alerting",
+        "url": "https://www.microsoft.com/en-us/research/articles/alerting-in-microsofts-experimentation-platform-exp/"
+      }
+    ],
+    "estimatedSeconds": 60,
+    "reviewStatus": "pending"
+  }
+]

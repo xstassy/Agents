@@ -1,0 +1,421 @@
+[
+  {
+    "id": "python-alias-001",
+    "version": 1,
+    "language": "ru",
+    "category": "python",
+    "topic": "mutable-objects",
+    "level": "intern",
+    "difficulty": 2,
+    "type": "code-output",
+    "question": "Какой будет вывод? a = [1]; b = a; b.append(2); print(a)",
+    "options": [
+      {
+        "id": "a",
+        "text": "[1]"
+      },
+      {
+        "id": "b",
+        "text": "[1, 2]"
+      },
+      {
+        "id": "c",
+        "text": "[2]"
+      },
+      {
+        "id": "d",
+        "text": "Ошибка"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Присваивание b = a не копирует список: обе переменные ссылаются на один изменяемый объект. append меняет этот объект.",
+    "optionExplanations": {
+      "a": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "b": "Верный вариант.",
+      "c": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Отдельный список не создавался.",
+    "sources": [
+      {
+        "title": "Python — Copying Collections",
+        "url": "https://docs.python.org/3/library/copy.html"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "python.mutable-objects",
+    "subtopic": "Mutable Objects",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "python-mutability"
+    ]
+  },
+  {
+    "id": "python-dict-get-001",
+    "version": 1,
+    "language": "ru",
+    "category": "python",
+    "topic": "dictionaries",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "Как dict.get(\"x\", 0) ведёт себя, если ключа \"x\" нет?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Возвращает 0 и не добавляет ключ"
+      },
+      {
+        "id": "b",
+        "text": "Добавляет ключ со значением None"
+      },
+      {
+        "id": "c",
+        "text": "Вызывает KeyError"
+      },
+      {
+        "id": "d",
+        "text": "Возвращает False всегда"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Метод get возвращает default для отсутствующего ключа; сам словарь при этом не изменяется.",
+    "optionExplanations": {
+      "a": "Верный вариант.",
+      "b": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "c": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Передан default 0.",
+    "sources": [
+      {
+        "title": "Python — Mapping Types",
+        "url": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "python.dictionaries",
+    "subtopic": "Dictionaries",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "python-mutability"
+    ]
+  },
+  {
+    "id": "python-ordering-001",
+    "version": 1,
+    "language": "ru",
+    "category": "python",
+    "topic": "execution-order",
+    "level": "intern",
+    "difficulty": 2,
+    "type": "ordering",
+    "question": "Расположи действия в последовательности исполнения: сначала определение функции, затем её вызов и выполнение тела.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Выполнить тело функции"
+      },
+      {
+        "id": "b",
+        "text": "Создать объект функции при выполнении def"
+      },
+      {
+        "id": "c",
+        "text": "Вызвать функцию"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c",
+      "a"
+    ],
+    "explanation": "Выполнение def связывает имя с объектом функции; тело выполняется при вызове. Внутри вызова выполнение тела начинается после самого вызова.",
+    "optionExplanations": {
+      "a": "Верный вариант.",
+      "b": "Верный вариант.",
+      "c": "Верный вариант."
+    },
+    "hint": "Определение не исполняет тело функции.",
+    "sources": [
+      {
+        "title": "Python Tutorial — Defining Functions",
+        "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "python.execution-order",
+    "subtopic": "Execution Order",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "python-mutability"
+    ]
+  },
+  {
+    "id": "python-mutable-default-code-error-001",
+    "version": 1,
+    "language": "ru",
+    "category": "python",
+    "topic": "functions",
+    "subtopic": "Mutable default arguments",
+    "skillId": "python.functions.mutable-default",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "code-error",
+    "question": "Какое исправление устраняет общий список между вызовами этой функции?\n\ndef add_item(item, items=[]):\n    items.append(item)\n    return items",
+    "options": [
+      {
+        "id": "a",
+        "text": "Заменить items=[] на items=None и создавать новый список внутри, если items is None"
+      },
+      {
+        "id": "b",
+        "text": "Заменить append на extend"
+      },
+      {
+        "id": "c",
+        "text": "Добавить return items.copy() в конце"
+      },
+      {
+        "id": "d",
+        "text": "Указать items=() и оставить append"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Значения аргументов по умолчанию вычисляются при определении функции. Один изменяемый список переиспользуется между вызовами. None-сентинел позволяет создать новый список для каждого вызова без переданного аргумента.",
+    "optionExplanations": {
+      "a": "Правильно: новый список создаётся при каждом вызове без явного items.",
+      "b": "extend тоже изменяет тот же общий список.",
+      "c": "Копия возвращается, но исходный общий список уже изменён и продолжит накапливать элементы.",
+      "d": "Кортеж неизменяем и не поддерживает append."
+    },
+    "hint": "Проверь, когда именно создаётся default-объект.",
+    "typicalError": "Считать, что default выражение вычисляется заново при каждом вызове.",
+    "relatedTheory": [
+      "python-mutability"
+    ],
+    "sources": [
+      {
+        "title": "Python FAQ: mutable default arguments",
+        "url": "https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects"
+      }
+    ],
+    "estimatedSeconds": 70,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "python-list-comprehension-output-001",
+    "version": 1,
+    "language": "ru",
+    "category": "python",
+    "topic": "comprehensions",
+    "subtopic": "Filtering and transformation",
+    "skillId": "python.comprehensions.filter-map",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "code-output",
+    "question": "Какое значение получится?\nvalues = [-2, 0, 3]\nresult = [x * 2 for x in values if x > 0]\nprint(result)",
+    "options": [
+      {
+        "id": "a",
+        "text": "[-4, 0, 6]"
+      },
+      {
+        "id": "b",
+        "text": "[6]"
+      },
+      {
+        "id": "c",
+        "text": "[-2, 0, 3]"
+      },
+      {
+        "id": "d",
+        "text": "[0, 6]"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Фильтр x > 0 оставляет только 3; затем выражение x * 2 даёт 6. Результат — список [6].",
+    "optionExplanations": {
+      "a": "Фильтр исключает отрицательное значение.",
+      "b": "Верно: только x=3 проходит условие и удваивается.",
+      "c": "Это исходный список, преобразование и фильтр не применены.",
+      "d": "Ноль не удовлетворяет строгому условию x > 0."
+    },
+    "hint": "Сначала примени if, затем вычисли выражение для оставшихся элементов.",
+    "typicalError": "Интерпретировать условие как x >= 0 или применять его после умножения.",
+    "relatedTheory": [
+      "python-mutability"
+    ],
+    "sources": [
+      {
+        "title": "Python tutorial: list comprehensions",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "python-fill-blank-immutable-001",
+    "version": 1,
+    "language": "ru",
+    "category": "python",
+    "topic": "mutable-objects",
+    "subtopic": "Immutable sequence",
+    "skillId": "python.objects.immutable",
+    "level": "intern",
+    "difficulty": 1,
+    "type": "fill-blank",
+    "question": "Заполни пропуск: кортеж (tuple) — это последовательность, элементы которой нельзя переназначить; в этом смысле она ______.",
+    "options": [],
+    "correctAnswers": [
+      "неизменяемая"
+    ],
+    "acceptedAnswers": [
+      "неизменяемая",
+      "immutable"
+    ],
+    "explanation": "Кортеж — неизменяемая последовательность: нельзя заменить элемент кортежа присваиванием. Однако если элементом является изменяемый объект, его внутреннее состояние может меняться.",
+    "optionExplanations": {},
+    "hint": "Противоположность изменяемой структуры.",
+    "typicalError": "Делать вывод, что вложенный список внутри tuple тоже становится immutable.",
+    "relatedTheory": [
+      "python-mutability"
+    ],
+    "sources": [
+      {
+        "title": "Python built-in types: tuples",
+        "url": "https://docs.python.org/3/library/stdtypes.html#tuples"
+      }
+    ],
+    "estimatedSeconds": 40,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "python-stable-sort-key-001",
+    "version": 1,
+    "language": "ru",
+    "category": "python",
+    "topic": "sorting",
+    "subtopic": "Key functions and stable sorting",
+    "skillId": "python.sorting.key-stability",
+    "level": "junior-plus",
+    "difficulty": 3,
+    "type": "code-output",
+    "question": "Какой порядок имён после sorted(rows, key=lambda r: r[1])? rows=[('A',2),('B',1),('C',2)]",
+    "options": [
+      {
+        "id": "a",
+        "text": "B, A, C"
+      },
+      {
+        "id": "b",
+        "text": "C, A, B"
+      },
+      {
+        "id": "c",
+        "text": "A, C, B"
+      },
+      {
+        "id": "d",
+        "text": "Порядок A и C случаен"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Сортировка по второму элементу ставит B с ключом 1 первым. Python sorting стабилен: элементы с равным ключом 2 сохраняют исходный взаимный порядок A, C.",
+    "optionExplanations": {
+      "a": "Верно: ключи 1,2,2; равные сохраняют исходный порядок.",
+      "b": "Стабильный порядок равных элементов не меняется.",
+      "c": "B с меньшим ключом должен идти первым.",
+      "d": "Стабильность сортировки гарантирует A перед C."
+    },
+    "hint": "Выпиши key для каждой строки и вспомни стабильность sorted.",
+    "typicalError": "Предполагать, что элементы с одинаковым ключом переставляются произвольно.",
+    "relatedTheory": [
+      "python-comprehensions"
+    ],
+    "sources": [
+      {
+        "title": "Python sorting techniques",
+        "url": "https://docs.python.org/3/howto/sorting.html"
+      }
+    ],
+    "estimatedSeconds": 55,
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "python-set-deduplicate-001",
+    "version": 1,
+    "language": "ru",
+    "category": "python",
+    "topic": "sets",
+    "subtopic": "Set uniqueness",
+    "skillId": "python.sets.unique-elements",
+    "level": "intern",
+    "difficulty": 1,
+    "type": "multiple-choice",
+    "question": "Какие утверждения о set в Python верны? Выбери все верные.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Множество хранит только уникальные элементы"
+      },
+      {
+        "id": "b",
+        "text": "Число элементов set([1,1,2]) равно 2"
+      },
+      {
+        "id": "c",
+        "text": "Множество гарантирует сортировку элементов по возрастанию"
+      },
+      {
+        "id": "d",
+        "text": "Элементы set должны быть hashable"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b",
+      "d"
+    ],
+    "explanation": "Set хранит уникальные hashable элементы. Он не является сортированной последовательностью, и порядок обхода не следует использовать как контракт сортировки.",
+    "optionExplanations": {
+      "a": "Это ключевое свойство множества.",
+      "b": "Дубликаты схлопываются, остаются 1 и 2.",
+      "c": "Set не гарантирует сортировку.",
+      "d": "Элемент должен быть hashable для членства в set."
+    },
+    "hint": "Раздели уникальность, hashability и порядок.",
+    "typicalError": "Использовать set как замену отсортированному списку.",
+    "relatedTheory": [
+      "python-mutability"
+    ],
+    "sources": [
+      {
+        "title": "Python built-in types: set",
+        "url": "https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset"
+      }
+    ],
+    "estimatedSeconds": 50,
+    "reviewStatus": "pending"
+  }
+]

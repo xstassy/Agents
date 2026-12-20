@@ -1,0 +1,123 @@
+[
+  {
+    "id": "probability-independent-001",
+    "version": 1,
+    "language": "ru",
+    "category": "probability",
+    "topic": "independence",
+    "level": "intern",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "Для независимых событий A и B с P(A)=0.4 и P(B)=0.5 чему равно P(A ∩ B)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.1"
+      },
+      {
+        "id": "b",
+        "text": "0.2"
+      },
+      {
+        "id": "c",
+        "text": "0.4"
+      },
+      {
+        "id": "d",
+        "text": "0.9"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Для независимых событий P(A ∩ B)=P(A)P(B)=0.4×0.5=0.2.",
+    "optionExplanations": {
+      "a": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "b": "Верный вариант.",
+      "c": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Используй определение независимости.",
+    "sources": [
+      {
+        "title": "OpenStax — Independent Events",
+        "url": "https://openstax.org/books/introductory-statistics/pages/3-2-independent-and-mutually-exclusive-events"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "probability.independence",
+    "subtopic": "Independence",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "probability-bayes"
+    ]
+  },
+  {
+    "id": "probability-bayes-test-numeric-001",
+    "version": 1,
+    "language": "ru",
+    "category": "probability",
+    "topic": "bayes-theorem",
+    "subtopic": "Base rate and positive predictive value",
+    "skillId": "probability.bayes.base-rate",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "numeric",
+    "question": "Редкое состояние встречается у 1% людей. Тест имеет чувствительность 90% и специфичность 90%. По формуле Байеса, какова вероятность состояния при положительном тесте, в процентах? Округли до целого процента.",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 8,
+    "tolerance": 1,
+    "unit": "%",
+    "explanation": "На 10 000 человек ожидаются 100 с состоянием, из них 90 положительных; без состояния 9 900, из них 990 ложноположительных. PPV=90/(90+990)=8.33%, округлённо 8%. Предполагаются указанные характеристики теста и популяционная распространённость.",
+    "optionExplanations": {},
+    "hint": "Сравни true positive с суммой true positive и false positive.",
+    "typicalError": "Игнорировать базовую частоту и отвечать 90% по одной чувствительности.",
+    "relatedTheory": [
+      "probability-bayes"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax: conditional probability and Bayes theorem",
+        "url": "https://openstax.org/books/introductory-statistics/pages/3-4-two-basic-rules-of-probability"
+      }
+    ],
+    "estimatedSeconds": 75,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "probability-expected-value-001",
+    "version": 1,
+    "language": "ru",
+    "category": "probability",
+    "topic": "expectation",
+    "subtopic": "Expected value of Bernoulli variable",
+    "skillId": "probability.expectation.bernoulli",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "numeric",
+    "question": "Индикатор покупки X равен 1 с вероятностью 0.08 и 0 иначе. Чему равно математическое ожидание E[X]?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 0.08,
+    "tolerance": 0.0001,
+    "explanation": "Для индикатора Бернулли с вероятностью успеха p, E[X]=1·p+0·(1−p)=p=0.08.",
+    "optionExplanations": {},
+    "hint": "Запиши сумму значения, умноженного на вероятность каждого исхода.",
+    "typicalError": "Приравнивать вероятность к ожидаемой денежной выручке, хотя X здесь только 0/1.",
+    "relatedTheory": [
+      "probability-bayes"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax: expected value and discrete random variables",
+        "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-2-discrete-distributions"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "pending"
+  }
+]

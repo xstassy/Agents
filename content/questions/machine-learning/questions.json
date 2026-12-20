@@ -1,0 +1,124 @@
+[
+  {
+    "id": "ml-leakage-001",
+    "version": 1,
+    "language": "ru",
+    "category": "machine-learning",
+    "topic": "data-leakage",
+    "level": "junior-plus",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "Модель для прогноза оттока на дату t использует признак «дата отмены подписки», возникающий после t. Что это?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Регуляризация"
+      },
+      {
+        "id": "b",
+        "text": "Data leakage"
+      },
+      {
+        "id": "c",
+        "text": "Кросс-валидация"
+      },
+      {
+        "id": "d",
+        "text": "Калибровка"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Признак содержит информацию из будущего относительно момента прогноза. Такая утечка приводит к завышенной оценке качества и непригодности модели в реальном сценарии.",
+    "optionExplanations": {
+      "a": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "b": "Верный вариант.",
+      "c": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Сравни момент доступности признака с моментом предсказания.",
+    "sources": [
+      {
+        "title": "scikit-learn — Common pitfalls: data leakage",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "machine-learning.data-leakage",
+    "subtopic": "Data Leakage",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "ml-precision-recall"
+    ]
+  },
+  {
+    "id": "ml-precision-recall-001",
+    "version": 1,
+    "language": "ru",
+    "category": "machine-learning",
+    "topic": "classification-metrics",
+    "subtopic": "Precision from confusion counts",
+    "skillId": "ml.classification.precision",
+    "level": "junior-plus",
+    "difficulty": 2,
+    "type": "numeric",
+    "question": "Классификатор отметил 20 объектов как положительные; из них 15 действительно положительные. Какова precision в процентах?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 75,
+    "tolerance": 0,
+    "unit": "%",
+    "explanation": "Precision = TP/(TP+FP) = 15/20 = 0.75 = 75%. Это доля истинно положительных среди предсказанных положительными.",
+    "optionExplanations": {},
+    "hint": "Знаменатель — все положительные предсказания.",
+    "typicalError": "Использовать все фактически положительные объекты (знаменатель recall).",
+    "relatedTheory": [
+      "ml-precision-recall"
+    ],
+    "sources": [
+      {
+        "title": "scikit-learn: precision, recall and F-measure",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "ml-recall-numeric-001",
+    "version": 1,
+    "language": "ru",
+    "category": "machine-learning",
+    "topic": "classification-metrics",
+    "subtopic": "Recall from confusion counts",
+    "skillId": "ml.classification.recall",
+    "level": "junior-plus",
+    "difficulty": 2,
+    "type": "numeric",
+    "question": "Из 40 фактически положительных объектов модель нашла 30. Какова recall в процентах?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 75,
+    "tolerance": 0,
+    "unit": "%",
+    "explanation": "Recall=TP/(TP+FN)=30/40=0.75=75%. Знаменатель — все фактически положительные объекты.",
+    "optionExplanations": {},
+    "hint": "Раздели найденные положительные на все реальные положительные.",
+    "typicalError": "Использовать число всех positive predictions как знаменатель, как в precision.",
+    "relatedTheory": [
+      "ml-precision-recall"
+    ],
+    "sources": [
+      {
+        "title": "scikit-learn model evaluation metrics",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics"
+      }
+    ],
+    "estimatedSeconds": 40,
+    "reviewStatus": "pending"
+  }
+]

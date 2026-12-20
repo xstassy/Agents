@@ -1,0 +1,57 @@
+[
+  {
+    "id": "numpy-broadcasting-output-001",
+    "version": 1,
+    "language": "ru",
+    "category": "numpy",
+    "topic": "broadcasting",
+    "subtopic": "Trailing-dimension compatibility",
+    "skillId": "numpy.broadcasting.rules",
+    "level": "junior-plus",
+    "difficulty": 3,
+    "type": "code-output",
+    "question": "Какова форма результата сложения массивов формы (2, 3) и (3,) по правилам broadcasting NumPy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "(2, 3)"
+      },
+      {
+        "id": "b",
+        "text": "(3, 2)"
+      },
+      {
+        "id": "c",
+        "text": "(2, 3, 3)"
+      },
+      {
+        "id": "d",
+        "text": "ValueError: формы несовместимы"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Размеры сравниваются справа налево: 3 совпадает с 3, недостающая ведущая размерность вектора трактуется как 1 и расширяется до 2. Итоговая форма (2, 3).",
+    "optionExplanations": {
+      "a": "Верно: вектор длины 3 складывается с каждой строкой.",
+      "b": "Порядок осей не меняется.",
+      "c": "Сложение не добавляет ось.",
+      "d": "Эти формы совместимы по broadcasting."
+    },
+    "hint": "Сравни размерности, выравнивая их справа.",
+    "typicalError": "Выравнивать размерности слева или считать, что формы должны совпадать полностью.",
+    "relatedTheory": [
+      "numpy-broadcasting"
+    ],
+    "sources": [
+      {
+        "title": "NumPy broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      }
+    ],
+    "estimatedSeconds": 50,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  }
+]
