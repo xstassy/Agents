@@ -1,5 +1,12 @@
 # Инструкции для будущих AI-агентов
 
+Источник истины по объёму продукта — `PROJECT_SPEC.md`; требования всех релизов сохраняются. Выполненные функции реестра с критериями и статусами фиксируются в `docs/implementation-checklist.md`; очередность релизов — `ROADMAP.md`. Не сводить работу к ребрендингу и не объявлять 0.2/1.0 завершёнными по одному успешному build.
+
+Release 0.2: главная задача — real training flow, timestamp-based timer, config filters, recoverable sessions, stats and regression tests. Таймер должен рассчитываться из wall-clock timestamps, а не из количества setInterval ticks. Проверять React StrictMode. `dql-progress` — прежний localStorage ключ; не менять/очищать без migration. Не писать профиль при ошибочном JSON import.
+
+Известный фактический баг и история проверок — `docs/bug-tracker.md`; текущие ограничения сессии — `docs/project-status.md` и `NEXT_STEPS.md`.
+
+
 - Текущая архитектура: React + TypeScript + Vite; local-first, без обязательного backend. Не утверждать, что ещё не реализованные функции работают.
 - Перед изменениями выполнять `npm run content:validate`, `npm test`, `npm run build`.
 - Новое содержимое добавлять оригинально, с источниками, версией/диалектом и датой проверки. Не ставить verified автоматически. Журналировать фактическую проверку в `docs/content/review-log.md`; не заявлять проверку человеком или независимым агентом, если её не было.
