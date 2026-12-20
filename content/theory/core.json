@@ -520,8 +520,8 @@
     "formula": "В Excel: XLOOKUP(lookup_value, lookup_array, return_array, if_not_found, match_mode)",
     "example": "Для точного поиска ID укажи exact-match mode/default explicitly and provide an if_not_found result.",
     "code": "=XLOOKUP(E2,A:A,C:C,\"не найдено\",0)",
-    "typicalError": "Использовать приблизительное совпадение на несортированном диапазоне или не проверять дубли ключа.",
-    "nuance": "Функции доступны не во всех версиях Excel; Google Sheets имеет собственные варианты и семантику.",
+    "typicalError": "Считать аргумент match_mode=-1/1 автоматической проверкой сортировки либо включать binary search_mode=2/-2 на неотсортированном lookup_array: в бинарном поиске несортированные данные могут дать неверный результат.",
+    "nuance": "XLOOKUP по умолчанию ищет точное совпадение первым-последовательным поиском. Отдельно: binary search_mode=2/-2 требует соответствующей сортировки. Функция недоступна в Excel 2016/2019.",
     "interview": "Как проверить, что lookup не вернул неоднозначное значение из-за дублей?",
     "sources": [
       {
@@ -530,8 +530,7 @@
       }
     ],
     "related": [],
-    "reviewStatus": "verified",
-    "verifiedAt": "2026-12-20",
+    "reviewStatus": "pending",
     "relatedQuestionIds": []
   },
   {
