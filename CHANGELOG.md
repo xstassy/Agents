@@ -1,7 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-20
+- Ребрендинг по утверждённой концепции: централизованная конфигурация, wordmarks А/Билка и A/Bility, SVG marks, favicon и PWA manifest.
+- Обновлены вкладка, description/Open Graph, имя экспорта, README и пользовательские подписи; package id — `abilka`.
+- Ключ localStorage `dql-progress` сохранён намеренно: миграция данных не нужна, существующая история/настройки остаются доступными.
+- «Мои абилки» использует реальные решённые задания; достижения показываются только из ограниченного списка достижимых по текущему контенту и рассчитываются по реальным попыткам.
+- Progress/skill indicators основаны на решённых заданиях; неоценённый профессиональный уровень не подменяется произвольным уровнем.
+
 ## 0.1.0 — 2026-12-20
-- Начальная сборка DataQuest Lab: React/TypeScript/Vite local-first MVP.
+- Начальная сборка А/Билка: React/TypeScript/Vite local-first MVP.
 - RU/EN UI, светлая/тёмная темы, responsive dashboard, quiz explanations, bookmarks, attempts, progress view, JSON export.
 - Пять оригинальных вопросов с источниками и ручной проверкой; опубликованы документы ограниченного исследования рынка.
 - Добавлены content structure validator, CI и workflow GitHub Pages.

@@ -1,4 +1,4 @@
-# DataQuest Lab
+# А/Билка
 
 Образовательное веб-приложение для регулярной подготовки аналитиков данных: короткие тренировки, объяснения ответов, локальное сохранение прогресса и исследовательские материалы. Интерфейс на русском и английском. Сейчас это функциональный local-first MVP, не завершённый релиз из полного ТЗ.
 
@@ -29,4 +29,4 @@ Workflow собирает Vite и публикует `dist` на Pages; `vite.co
 
 ## English
 
-DataQuest Lab is a Russian/English local-first learning MVP for data analyst interview practice. Run with Node.js 20+: `npm install`, `npm run dev`. Practice attempts and preferences are stored in this browser. Cloud sync and code execution are not implemented yet. See `docs/project-status.md` for the honest scope and research limitations.
+**A/Bility — Level up your data skills.** A Russian/English local-first learning MVP for data analyst interview practice. Run with Node.js 20+: `npm install`, `npm run dev`. Practice attempts and preferences are stored in this browser. Cloud sync and code execution are not implemented yet. See `docs/project-status.md` for the honest scope and research limitations.
