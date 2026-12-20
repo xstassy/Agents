@@ -12,6 +12,7 @@
     "content:validate": "node scripts/validate-content.mjs",
     "content:stats": "node scripts/content-stats.mjs",
     "content:audit": "node scripts/content-audit.mjs",
+    "content:check-links": "node scripts/content-check-links.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
