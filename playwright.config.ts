@@ -12,6 +12,6 @@ export default defineConfig({
   ],
   webServer: [
     { command: 'npm run dev -- --host 0.0.0.0 --port 4173', url: appBase, reuseExistingServer: false, timeout: 30_000, env:{VITE_SUPABASE_URL:'https://mock.supabase.test',VITE_SUPABASE_PUBLISHABLE_KEY:'test-only-publishable-key'} },
-    { command: 'env -u VITE_SUPABASE_URL -u VITE_SUPABASE_PUBLISHABLE_KEY npm run dev -- --host 0.0.0.0 --port 4174 --bypass-lock', url: guestBase, reuseExistingServer: false, timeout: 30_000 },
+    { command: 'env -u VITE_SUPABASE_URL -u VITE_SUPABASE_PUBLISHABLE_KEY npm run dev -- --mode e2e-guest --host 0.0.0.0 --port 4174 --bypass-lock', url: guestBase, reuseExistingServer: false, timeout: 30_000 },
   ],
 });
