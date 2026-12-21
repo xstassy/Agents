@@ -16,6 +16,7 @@ test('E01/E20 first entrance and responsive navigation across required viewports
 
 test('E02-E10 config, hint, incorrect answer, skip, pause/resume, timer, results and storage',async({page})=>{
  await cleanGuest(page);await page.setViewportSize({width:390,height:844});await page.goto('./');
+ await page.getByRole('button',{name:'Menu'}).click();
  await page.getByRole('button',{name:/Тренировка|Practice/}).click();
  await expect(page.getByText(/Unique questions|Уникальных заданий/)).toBeVisible();
  await page.getByRole('button',{name:/Start practice|Начать тренировку/}).click();
