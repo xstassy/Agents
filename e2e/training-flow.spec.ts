@@ -4,7 +4,7 @@ async function cleanGuest(page:Page){await page.addInitScript(({config})=>{const
 
 test('E01/E20 first entrance and responsive navigation across required viewports',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- for(const [width,height] of [[360,800],[390,844],[768,1024],[1440,900]]){
+ for(const [width,height] of [[360,800],[390,844],[768,1024],[1024,900],[1280,900],[1440,900]]){
   await page.setViewportSize({width,height});await cleanGuest(page);await page.goto('./');
   await expect(page.getByText(/Гостевой профиль|Guest profile/)).toBeVisible();
   if(width<=760) await page.getByRole('button',{name:/Menu|Открыть меню|Open menu/}).click();
