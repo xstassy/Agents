@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 const config={categories:[],topics:[],formats:[],levels:[],count:1,questionLimitSec:null,sessionLimitSec:null,showTimer:true,showExplanationsEnd:false,allowHints:true,showProgress:true,shuffle:false,source:'all'};
-async function cleanGuest(page:Page){await page.addInitScript(({config})=>{const marker='abilka-playwright-cleaned';if(sessionStorage.getItem(marker)==='yes')return;localStorage.clear();localStorage.setItem('abilka-training-settings-v1',JSON.stringify(config));sessionStorage.setItem(marker,'yes')},{config});}
+async function cleanGuest(page:Page){await page.addInitScript(({config})=>{const marker='abilka-playwright-cleaned';if(sessionStorage.getItem(marker)==='yes')return;localStorage.clear();localStorage.setItem('abilka-training-settings-v1',JSON.stringify(config));localStorage.setItem('abilka-onboarding-choice-v1','skip');sessionStorage.setItem(marker,'yes')},{config});}
 
 test('E01/E20 first entrance and responsive navigation across required viewports',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
