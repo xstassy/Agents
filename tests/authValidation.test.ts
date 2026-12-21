@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {normalizeEmail,validatePassword} from '../src/lib/authValidation';
+describe('auth validation',()=>{it('normalizes email whitespace and casing',()=>expect(normalizeEmail('  PERSON@Example.COM ')).toBe('person@example.com'));it('requires minimum password length',()=>expect(validatePassword('1234567','1234567')).toBe('password-too-short'));it('rejects mismatched confirmation',()=>expect(validatePassword('securePass1','securePass2')).toBe('password-mismatch'));it('accepts an eight-character matching password',()=>expect(validatePassword('secure12','secure12')).toBeNull())});

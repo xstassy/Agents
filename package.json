@@ -17,6 +17,7 @@
     "locale:audit": "node scripts/audit-locales.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "@vitejs/plugin-react": "latest",
     "lucide-react": "latest",
     "react": "latest",
