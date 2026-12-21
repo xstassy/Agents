@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs/promises';
 const out='test-results/ux-review';
 async function capture(page:Page,name:string){await fs.mkdir(out,{recursive:true});await page.screenshot({path:`${out}/${name}.png`,fullPage:true});}
-async function synthetic(page:Page,extra:Record<string,string>={}){await page.addInitScript((values)=>{localStorage.clear();for(const [key,value] of Object.entries(values))localStorage.setItem(key,value);},extra);}
+async function synthetic(page:Page,extra:Record<string,string>={}){await page.addInitScript((values)=>{const marker='ux-review-profile-initialized';if(sessionStorage.getItem(marker)==='yes')return;localStorage.clear();for(const [key,value] of Object.entries(values))localStorage.setItem(key,value);sessionStorage.setItem(marker,'yes');},extra);}
 const diagnostics=new WeakMap<Page,{console:string[];pageErrors:string[];failedRequests:string[]}>();
 test.beforeEach(async({page})=>{const d={console:[] as string[],pageErrors:[] as string[],failedRequests:[] as string[]};diagnostics.set(page,d);page.on('console',m=>{if(m.type()==='error')d.console.push(m.text())});page.on('pageerror',e=>d.pageErrors.push(e.message));page.on('requestfailed',r=>d.failedRequests.push(`${r.method()} ${r.url()} ${r.failure()?.errorText??''}`));});
 test.afterEach(async ({page}, info) => {
