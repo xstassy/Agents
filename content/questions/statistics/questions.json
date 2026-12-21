@@ -1,0 +1,410 @@
+[
+  {
+    "id": "stats-pvalue-001",
+    "version": 1,
+    "language": "ru",
+    "category": "statistics",
+    "topic": "hypothesis-testing",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "Что означает p-value при корректно заданной нулевой гипотезе?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Вероятность того, что нулевая гипотеза истинна"
+      },
+      {
+        "id": "b",
+        "text": "Вероятность получить наблюдаемые или более экстремальные данные при условии нулевой гипотезы и предпосылок модели"
+      },
+      {
+        "id": "c",
+        "text": "Вероятность того, что результат воспроизведётся"
+      },
+      {
+        "id": "d",
+        "text": "Размер эффекта в генеральной совокупности"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "p-value — вероятность данных не менее экстремальных, чем наблюдаемые, если нулевая гипотеза и предпосылки модели верны. Это не вероятность истинности гипотезы.",
+    "optionExplanations": {
+      "a": "p-value не является апостериорной вероятностью гипотезы.",
+      "b": "Верное условное определение p-value.",
+      "c": "Воспроизводимость зависит от дизайна, мощности и других факторов.",
+      "d": "Размер эффекта — отдельная величина, которую оценивают, например, разностью средних."
+    },
+    "hint": "Обратите внимание на условие «если нулевая гипотеза верна». ",
+    "sources": [
+      {
+        "title": "NIST — What is a p-value?",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
+      }
+    ],
+    "estimatedSeconds": 50,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "statistics.hypothesis-testing",
+    "subtopic": "Hypothesis Testing",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "statistics-p-value"
+    ]
+  },
+  {
+    "id": "stats-correlation-001",
+    "version": 1,
+    "language": "ru",
+    "category": "statistics",
+    "topic": "correlation",
+    "level": "junior",
+    "difficulty": 1,
+    "type": "single-choice",
+    "question": "Наблюдаемая корреляция между рекламными расходами и продажами выросла. Какой вывод наиболее обоснован без дополнительного дизайна исследования?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Реклама точно вызвала рост продаж"
+      },
+      {
+        "id": "b",
+        "text": "Продажи вызвали рост рекламы"
+      },
+      {
+        "id": "c",
+        "text": "Переменные связаны в данных, но причинность не установлена"
+      },
+      {
+        "id": "d",
+        "text": "Корреляция доказывает отсутствие сезонности"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "Корреляция описывает совместное изменение, но сама по себе не устанавливает направление причинности и не исключает смешивающие факторы, например сезонность.",
+    "optionExplanations": {
+      "a": "Для причинного вывода нужны дополнительные предпосылки или дизайн.",
+      "b": "Обратное направление также не следует из корреляции.",
+      "c": "Это корректная осторожная интерпретация.",
+      "d": "Корреляция не проверяет сезонность."
+    },
+    "hint": "Спросите себя, какие третьи факторы могут влиять на обе переменные.",
+    "sources": [
+      {
+        "title": "NIST — Correlation",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda33.htm"
+      }
+    ],
+    "estimatedSeconds": 40,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "statistics.correlation",
+    "subtopic": "Correlation",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "statistics-p-value"
+    ]
+  },
+  {
+    "id": "stats-ci-interpretation-001",
+    "version": 1,
+    "language": "ru",
+    "category": "statistics",
+    "topic": "confidence-intervals",
+    "level": "junior-plus",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "Как аккуратно интерпретировать 95%-й доверительный интервал, построенный частотным методом?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Вероятность параметра попасть в уже вычисленный интервал равна 95%"
+      },
+      {
+        "id": "b",
+        "text": "При повторении процедуры построения интервалов около 95% таких интервалов накроют фиксированный параметр при выполнении предпосылок"
+      },
+      {
+        "id": "c",
+        "text": "95% наблюдений лежат внутри интервала"
+      },
+      {
+        "id": "d",
+        "text": "Истинное значение обязательно равно середине интервала"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Частотное покрытие относится к повторяемости процедуры на выборках. После вычисления конкретный интервал фиксирован; это не утверждение о вероятности параметра в нём.",
+    "optionExplanations": {
+      "a": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "b": "Верный вариант.",
+      "c": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Что именно повторяется при частотной интерпретации: параметр или процедура?",
+    "sources": [
+      {
+        "title": "NIST — Confidence limits",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "statistics.confidence-intervals",
+    "subtopic": "Confidence Intervals",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "statistics-p-value"
+    ]
+  },
+  {
+    "id": "stats-multiple-001",
+    "version": 1,
+    "language": "ru",
+    "category": "statistics",
+    "topic": "hypothesis-testing",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "multiple-choice",
+    "question": "Какие утверждения о p-value корректны? Выбери все верные.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Определяется при условии нулевой гипотезы и предпосылок модели"
+      },
+      {
+        "id": "b",
+        "text": "Равен вероятности истинности нулевой гипотезы"
+      },
+      {
+        "id": "c",
+        "text": "Малое значение само по себе не измеряет размер эффекта"
+      },
+      {
+        "id": "d",
+        "text": "Доказывает причинность при рандомизированном тесте без проверки качества эксперимента"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "p-value — условная вероятность данных не менее экстремальных при H0 и предпосылках; оно не является вероятностью гипотезы и не заменяет оценку эффекта.",
+    "optionExplanations": {
+      "a": "Верный вариант.",
+      "b": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "c": "Верный вариант.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Раздели модельную вероятность данных и вероятность гипотезы.",
+    "sources": [
+      {
+        "title": "NIST — What is a p-value?",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "statistics.hypothesis-testing",
+    "subtopic": "Hypothesis Testing",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "statistics-p-value"
+    ]
+  },
+  {
+    "id": "statistics-standard-error-numeric-001",
+    "version": 1,
+    "language": "ru",
+    "category": "statistics",
+    "topic": "sampling-distributions",
+    "subtopic": "Standard error of the mean",
+    "skillId": "statistics.standard-error.mean",
+    "level": "junior-plus",
+    "difficulty": 2,
+    "type": "numeric",
+    "question": "В выборке n=36, выборочное стандартное отклонение s=12. По приближённой формуле SE(mean)=s/√n чему равна стандартная ошибка?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 2,
+    "tolerance": 0,
+    "explanation": "SE = 12 / √36 = 12 / 6 = 2. Это оценка стандартного отклонения выборочного среднего, а не стандартное отклонение отдельных наблюдений.",
+    "optionExplanations": {},
+    "hint": "Сначала вычисли квадратный корень из 36.",
+    "typicalError": "Делить s на n вместо √n или путать SE и SD.",
+    "relatedTheory": [
+      "statistics-standard-error"
+    ],
+    "sources": [
+      {
+        "title": "NIST: measures of scale and standard error",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "statistics-pvalue-conditional-001",
+    "version": 1,
+    "language": "ru",
+    "category": "statistics",
+    "topic": "hypothesis-testing",
+    "subtopic": "Conditional interpretation",
+    "skillId": "statistics.pvalue.interpretation",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "true-false",
+    "question": "При корректной нулевой гипотезе p-value=0.03 означает, что вероятность истинности нулевой гипотезы равна 3%.",
+    "options": [
+      {
+        "id": "true",
+        "text": "Верно"
+      },
+      {
+        "id": "false",
+        "text": "Неверно"
+      }
+    ],
+    "correctAnswers": [
+      "false"
+    ],
+    "explanation": "p-value — вероятность получить наблюдаемые или более экстремальные данные при условии H0 и предпосылок модели. Это не вероятность истинности H0.",
+    "optionExplanations": {
+      "true": "Это распространённая, но неверная трактовка условной вероятности.",
+      "false": "Правильно: условная вероятность относится к данным при заданной H0."
+    },
+    "hint": "Посмотри, на каком условии определяется p-value.",
+    "typicalError": "Инвертировать условную вероятность P(data|H0) в P(H0|data).",
+    "relatedTheory": [
+      "statistics-p-value"
+    ],
+    "sources": [
+      {
+        "title": "NIST: p-values",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "statistics-type1-error-001",
+    "version": 1,
+    "language": "ru",
+    "category": "statistics",
+    "topic": "hypothesis-testing",
+    "subtopic": "Type I error",
+    "skillId": "statistics.testing.type-i-error",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "multiple-choice",
+    "question": "Какое описание ошибки первого рода корректно? Выбери все верные.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Отклонить истинную нулевую гипотезу"
+      },
+      {
+        "id": "b",
+        "text": "Вероятность такой ошибки контролируется уровнем теста при выполнении предпосылок"
+      },
+      {
+        "id": "c",
+        "text": "Не отклонить ложную нулевую гипотезу"
+      },
+      {
+        "id": "d",
+        "text": "Это всегда означает, что измерительный прибор сломан"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Type I error — false positive: отклонение H0, когда она истинна. Уровень α задаёт контролируемую вероятность этого события для теста при его условиях.",
+    "optionExplanations": {
+      "a": "Определение ошибки первого рода.",
+      "b": "Это роль уровня значимости при применимых предпосылках.",
+      "c": "Это ошибка второго рода.",
+      "d": "Ошибка может возникнуть по вероятностной природе теста, а не только из-за прибора."
+    },
+    "hint": "Свяжи первую ошибку с ложным положительным решением.",
+    "typicalError": "Менять местами ошибки первого и второго рода.",
+    "relatedTheory": [
+      "statistics-type-errors"
+    ],
+    "sources": [
+      {
+        "title": "NIST hypothesis testing overview",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
+      }
+    ],
+    "estimatedSeconds": 55,
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "statistics-ci-zero-interpretation-001",
+    "version": 1,
+    "language": "ru",
+    "category": "statistics",
+    "topic": "confidence-intervals",
+    "subtopic": "Interval crossing zero",
+    "skillId": "statistics.ci.zero",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "single-choice",
+    "question": "Оценка разницы конверсии B−A равна +0.4 п.п., 95% CI [−0.2; +1.0] п.п. Какой вывод корректнее при частотной процедуре и без заданного практического порога?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Доказано, что варианты одинаковы"
+      },
+      {
+        "id": "b",
+        "text": "Интервал включает ноль; данные не исключают нулевую разницу на соответствующем уровне, но равенство не доказано"
+      },
+      {
+        "id": "c",
+        "text": "Вероятность, что B лучше, ровно 95%"
+      },
+      {
+        "id": "d",
+        "text": "B обязательно хуже, потому что нижняя граница отрицательна"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Интервал включает ноль, поэтому при обычной двусторонней интерпретации он не исключает нулевую разницу. Это не подтверждает равенство и не задаёт posterior probability.",
+    "optionExplanations": {
+      "a": "Неотклонение нуля не доказывает equivalence; для него нужен заданный margin и дизайн.",
+      "b": "Корректно разделяет отсутствие исключения нуля и доказательство равенства.",
+      "c": "Частотный CI не даёт posterior вероятности эффекта.",
+      "d": "Интервал охватывает также положительные значения."
+    },
+    "hint": "Сравни интервал с нулём и не делай вывод о равенстве.",
+    "typicalError": "Интерпретировать незначимый результат как доказанное отсутствие эффекта.",
+    "relatedTheory": [
+      "statistics-confidence-interval"
+    ],
+    "sources": [
+      {
+        "title": "NIST: What are confidence intervals?",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
+      }
+    ],
+    "estimatedSeconds": 65,
+    "reviewStatus": "pending"
+  }
+]

@@ -1,0 +1,698 @@
+[
+  {
+    "id": "sql-select",
+    "title": "Логический порядок выполнения SELECT",
+    "category": "sql",
+    "topic": "query-processing",
+    "definition": "SELECT описывает запрос, но логическая обработка обычно начинается с FROM/JOIN и фильтрации строк.",
+    "simple": "SQL сначала формирует набор строк, затем фильтрует и группирует его, а список SELECT вычисляется позже.",
+    "professional": "Для типичного SELECT логическая последовательность: FROM, WHERE, GROUP BY, HAVING, вычисление выходных выражений, DISTINCT, ORDER BY, LIMIT/OFFSET. Оптимизатор вправе менять физический план, сохраняя семантику.",
+    "formula": "FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT",
+    "example": "Если алиас агрегата задан в SELECT, его обычно нельзя использовать в WHERE того же уровня: WHERE логически применяется раньше вычисления SELECT.",
+    "code": "SELECT team, COUNT(*) AS n FROM events GROUP BY team HAVING COUNT(*) >= 3 ORDER BY n DESC;",
+    "typicalError": "Предполагать, что SQL исполняет SELECT в порядке написания; путать логический порядок с физическим планом.",
+    "nuance": "Поддержка ссылок на выходные алиасы в ORDER BY/HAVING различается по диалектам; приведённая последовательность описывает семантику PostgreSQL.",
+    "interview": "Почему условие по COUNT(*) нельзя поместить в WHERE того же уровня?",
+    "sources": [
+      {
+        "title": "PostgreSQL SELECT",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    ],
+    "related": [
+      "sql-where-having",
+      "sql-joins",
+      "sql-null-count"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "sql-window-001",
+      "sql-null-001",
+      "sql-where-having-001",
+      "sql-left-join-001",
+      "sql-union-all-semantics-001",
+      "sql-short-text-cte-001"
+    ]
+  },
+  {
+    "id": "sql-where-having",
+    "title": "WHERE и HAVING",
+    "category": "sql",
+    "topic": "aggregation",
+    "definition": "WHERE отбирает строки до группировки; HAVING отбирает группы после GROUP BY.",
+    "simple": "Сначала убираем ненужные события, потом собираем группы и фильтруем их.",
+    "professional": "WHERE ограничивает виртуальную таблицу для последующей агрегации; HAVING вычисляется над сформированными группами и может содержать агрегатные условия.",
+    "formula": "строки → WHERE → GROUP BY → группы → HAVING",
+    "example": "Посчитать заказы по клиентам, оставив клиентов с тремя и более заказами: GROUP BY customer_id HAVING COUNT(*) >= 3.",
+    "code": "SELECT customer_id, COUNT(*) AS orders FROM orders GROUP BY customer_id HAVING COUNT(*) >= 3;",
+    "typicalError": "Ставить COUNT(*) в WHERE или использовать HAVING без понимания, какие строки образуют группы.",
+    "nuance": "Фильтрацию неагрегированного столбца часто можно применить в WHERE раньше и дешевле, если это эквивалентно условию.",
+    "interview": "Как изменится результат, если условие по дате перенести из WHERE в HAVING?",
+    "sources": [
+      {
+        "title": "PostgreSQL SELECT",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    ],
+    "related": [
+      "sql-select"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "sql-matching-query-order-001"
+    ]
+  },
+  {
+    "id": "sql-joins",
+    "title": "JOIN и кратность строк",
+    "category": "sql",
+    "topic": "joins",
+    "definition": "JOIN сопоставляет строки двух отношений по условию; каждая совпавшая пара формирует строку результата.",
+    "simple": "Если у одной строки слева три совпадения справа, после соединения получится три строки.",
+    "professional": "Кратность результата определяется кардинальностью ключей. LEFT JOIN сохраняет строки левой стороны при отсутствии совпадения, а поля правой стороны становятся NULL; дубликаты ключей не устраняются автоматически.",
+    "formula": "результат для ключа k = число left(k) × число right(k) для INNER JOIN",
+    "example": "Две строки слева и три справа с одним и тем же ключом дают 2×3=6 строк inner join.",
+    "code": "SELECT l.id, r.value FROM left_table l LEFT JOIN right_table r ON r.key = l.key;",
+    "typicalError": "Считать, что JOIN сохраняет число строк левой таблицы или автоматически дедуплицирует ключи.",
+    "nuance": "Перемещение фильтра по правой таблице из ON в WHERE может превратить эффект LEFT JOIN в фильтрацию unmatched строк.",
+    "interview": "Почему сумма после join может стать больше исходной?",
+    "sources": [
+      {
+        "title": "PostgreSQL table expressions",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ],
+    "related": [
+      "sql-select"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "sql-join-multiplicity-001"
+    ]
+  },
+  {
+    "id": "sql-null-count",
+    "title": "NULL и COUNT",
+    "category": "sql",
+    "topic": "aggregates",
+    "definition": "COUNT(*) считает строки, а COUNT(expression) считает строки, где выражение не NULL.",
+    "simple": "Звёздочка считает записи целиком; имя колонки пропускает отсутствующие значения.",
+    "professional": "В PostgreSQL агрегат COUNT(*) возвращает число входных строк, COUNT(any) — число входных значений, отличных от NULL. Большинство агрегатов также игнорируют NULL.",
+    "formula": "COUNT(col) = число строк, для которых col IS NOT NULL",
+    "example": "Для значений [10, NULL, 20] COUNT(*)=3, COUNT(amount)=2.",
+    "code": "SELECT COUNT(*), COUNT(amount) FROM payments;",
+    "typicalError": "Использовать COUNT(column) для оценки общего числа строк при nullable столбце.",
+    "nuance": "COUNT(DISTINCT column) дополнительно считает уникальные ненулевые значения; поведение пустого набора агрегатов зависит от функции.",
+    "interview": "Как посчитать строки и заполненные значения в одном запросе?",
+    "sources": [
+      {
+        "title": "PostgreSQL aggregate functions",
+        "url": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+      }
+    ],
+    "related": [
+      "sql-select"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "sql-count-null-001"
+    ]
+  },
+  {
+    "id": "sql-windows",
+    "title": "ROW_NUMBER, RANK и DENSE_RANK",
+    "category": "sql",
+    "topic": "window-functions",
+    "definition": "Оконные функции вычисляют значения по связанным строкам, сохраняя отдельную выходную строку для каждой входной.",
+    "simple": "Можно посчитать ранг или накопительный итог, не схлопывая строки в одну запись на группу.",
+    "professional": "OVER задаёт partition и порядок. ROW_NUMBER выдаёт уникальные последовательные номера; RANK оставляет пропуски после ties; DENSE_RANK пропусков не оставляет.",
+    "formula": "Для значений 10,10,8: ROW_NUMBER — порядок среди ties зависит от дополнительных ключей; RANK — 1,1,3; DENSE_RANK — 1,1,2.",
+    "example": "Добавляй устойчивый уникальный ключ в ORDER BY, если нужен детерминированный ROW_NUMBER для равных значений.",
+    "code": "SELECT id, score, DENSE_RANK() OVER (ORDER BY score DESC) AS r FROM scores;",
+    "typicalError": "Путать оконную функцию с GROUP BY или предполагать детерминированный порядок строк при ties без tie-breaker.",
+    "nuance": "ORDER BY внутри OVER не гарантирует финальный порядок результата; для вывода нужен внешний ORDER BY.",
+    "interview": "Чем RANK отличается от DENSE_RANK на трёх строках с одинаковой оценкой?",
+    "sources": [
+      {
+        "title": "PostgreSQL window functions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      }
+    ],
+    "related": [
+      "sql-select"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": []
+  },
+  {
+    "id": "python-mutability",
+    "title": "Изменяемость и копирование в Python",
+    "category": "python",
+    "topic": "objects",
+    "definition": "Изменяемый объект может менять своё содержимое после создания; присваивание связывает имя с объектом, не копируя его.",
+    "simple": "После b=a обе переменные указывают на один список; изменение через b видно через a.",
+    "professional": "Assignment binds a target name to an object. Для изменяемых контейнеров aliasing влияет на наблюдаемое состояние; list.copy() делает поверхностную копию внешнего контейнера, но не рекурсивно копирует вложенные объекты.",
+    "formula": "a = b ⇒ id(a) == id(b) для простого присваивания существующего объекта",
+    "example": "a=[1]; b=a; b.append(2) приводит к a == [1,2].",
+    "code": "a = [[1]]\nb = a.copy()\nb[0].append(2)  # вложенный список общий",
+    "typicalError": "Считать присваивание копированием либо считать shallow copy полной независимой копией вложенных данных.",
+    "nuance": "Неизменяемый контейнер может ссылаться на изменяемые объекты; неизменяемость не всегда транзитивна.",
+    "interview": "Чем отличаются assignment, shallow copy и deepcopy?",
+    "sources": [
+      {
+        "title": "Python copy module",
+        "url": "https://docs.python.org/3/library/copy.html"
+      },
+      {
+        "title": "Python tutorial: data structures",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html"
+      }
+    ],
+    "related": [
+      "python-comprehensions"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "python-alias-001",
+      "python-dict-get-001",
+      "python-ordering-001",
+      "python-mutable-default-code-error-001",
+      "python-list-comprehension-output-001",
+      "python-fill-blank-immutable-001"
+    ]
+  },
+  {
+    "id": "python-comprehensions",
+    "title": "List comprehension и генераторы",
+    "category": "python",
+    "topic": "iteration",
+    "definition": "List comprehension строит список; generator expression вычисляет элементы лениво по мере итерации.",
+    "simple": "Квадратные скобки материализуют значения сразу, круглые скобки дают итератор-генератор.",
+    "professional": "Comprehension создаёт контейнер и занимает память пропорционально размеру результата; generator expression сохраняет состояние итерации и производит значения по запросу.",
+    "formula": "[f(x) for x in xs if p(x)] — список; (f(x) for x in xs if p(x)) — генератор",
+    "example": "Для больших потоков суммирование генератора позволяет не хранить промежуточный список.",
+    "code": "sum(x*x for x in range(1_000_000))",
+    "typicalError": "Ожидать от генератора повторного чтения без пересоздания или использовать квадратные скобки для огромного промежуточного результата без необходимости.",
+    "nuance": "Вложенные циклы в comprehension упорядочены слева направо как вложенные for.",
+    "interview": "Когда генератор предпочтительнее списка и какое поведение меняется?",
+    "sources": [
+      {
+        "title": "Python tutorial: list comprehensions",
+        "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"
+      }
+    ],
+    "related": [
+      "python-mutability"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": []
+  },
+  {
+    "id": "pandas-loc-iloc",
+    "title": "pandas .loc и .iloc",
+    "category": "pandas",
+    "topic": "indexing",
+    "definition": ".loc выбирает по меткам, .iloc — по целочисленным позициям оси.",
+    "simple": "loc — label, iloc — номер места с нуля.",
+    "professional": ".loc допускает label-based selectors и boolean arrays; label slices включают оба конца. .iloc uses integer positions and follows Python/NumPy slice stop-exclusion semantics.",
+    "formula": "df.loc[label] ≠ обязательно df.iloc[position]",
+    "example": "При index=[10,20,30] df.loc[20] берёт метку 20, df.iloc[1] — вторую строку.",
+    "code": "df.loc[20, 'score']\ndf.iloc[1, 0]",
+    "typicalError": "Принимать числовую метку индекса за позицию.",
+    "nuance": "Поведение срезов различается: label-срез .loc включает конечную метку, позиционный .iloc исключает stop.",
+    "interview": "Что вернёт df.loc[1:3] при индексах-метках 1,2,3?",
+    "sources": [
+      {
+        "title": "pandas indexing and selecting data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ],
+    "related": [
+      "pandas-agg-transform"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "pandas-loc-iloc-001"
+    ]
+  },
+  {
+    "id": "pandas-agg-transform",
+    "title": "pandas agg, apply и transform",
+    "category": "pandas",
+    "topic": "groupby",
+    "definition": "agg сводит группы, transform возвращает вычисление, выровненное с исходными строками, apply предназначен для более общего пользовательского преобразования.",
+    "simple": "agg уменьшает данные до сводки; transform оставляет строк столько же, сколько было.",
+    "professional": "GroupBy aggregation produces group-level summaries. Transform returns a like-indexed result for group-wise broadcast/transformation. Built-in grouped operations are usually preferable to Python UDF apply for performance and predictable shape.",
+    "formula": "n входных строк → transform → n значений; agg → обычно по одному результату на группу",
+    "example": "groupby('team')['score'].transform('mean') повторяет среднее команды в каждой её строке.",
+    "code": "df['team_mean'] = df.groupby('team')['score'].transform('mean')",
+    "typicalError": "Ожидать от transform одну строку на группу или вызывать apply там, где достаточно встроенного agg.",
+    "nuance": "Некоторые операции apply могут вернуть разные формы; заранее проверь ожидаемую индексацию и выравнивание.",
+    "interview": "Как добавить к каждой строке среднее по её группе без merge?",
+    "sources": [
+      {
+        "title": "pandas GroupBy: split-apply-combine",
+        "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+      }
+    ],
+    "related": [
+      "pandas-loc-iloc",
+      "pandas-merge"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "pandas-transform-shape-001"
+    ]
+  },
+  {
+    "id": "pandas-merge",
+    "title": "pandas merge и дубликаты ключей",
+    "category": "pandas",
+    "topic": "merge",
+    "definition": "merge сопоставляет строки DataFrame по ключам; повторяющиеся ключи могут создавать комбинации строк.",
+    "simple": "Если по одному ключу в левой таблице две строки, а в правой три, результат many-to-many содержит шесть пар.",
+    "professional": "For an inner merge, matching duplicate key groups yield the Cartesian product of rows within each key. Validate expected cardinality with validate= when the data model permits.",
+    "formula": "m left rows × n right rows = m·n result rows for a matching key",
+    "example": "Два левых и три правых наблюдения для одного ключа дают 6 строк.",
+    "code": "left.merge(right, on='id', how='inner', validate='many_to_many')",
+    "typicalError": "Не проверять уникальность ключа и затем суммировать размноженные метрики.",
+    "nuance": "Итог зависит от типа join и null-key semantics; проверь текущую документацию pandas для версии проекта.",
+    "interview": "Почему после merge выручка могла вырасти вдвое?",
+    "sources": [
+      {
+        "title": "pandas merging, join and concatenate",
+        "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+      }
+    ],
+    "related": [
+      "pandas-agg-transform"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "pandas-merge-inner-001",
+      "pandas-merge-duplicate-keys-001"
+    ]
+  },
+  {
+    "id": "numpy-broadcasting",
+    "title": "Broadcasting в NumPy",
+    "category": "numpy",
+    "topic": "arrays",
+    "definition": "Broadcasting согласует совместимые формы массивов для поэлементных операций без обязательного физического копирования данных.",
+    "simple": "NumPy выравнивает формы справа; размеры совместимы, если равны или один из них равен 1.",
+    "professional": "Trailing dimensions are compared pairwise. Missing leading dimensions are treated as 1; any unequal aligned dimensions where neither equals 1 cause ValueError. Output uses the maximum size along each aligned axis.",
+    "formula": "Совместимость: d1=d2 или d1=1 или d2=1",
+    "example": "(2,3)+(3,) → (2,3); (2,3)+(4,) несовместимы.",
+    "code": "np.array([[1,2,3],[4,5,6]]) + np.array([10,20,30])",
+    "typicalError": "Сравнивать формы слева направо или думать, что NumPy всегда материализует копии расширенных массивов.",
+    "nuance": "Большой broadcast-результат всё же может требовать существенной памяти; удобство broadcasting не гарантирует малый output.",
+    "interview": "Будут ли совместимы формы (5,1) и (1,6), и какова форма результата?",
+    "sources": [
+      {
+        "title": "NumPy broadcasting",
+        "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+      }
+    ],
+    "related": [],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "numpy-broadcasting-output-001"
+    ]
+  },
+  {
+    "id": "statistics-p-value",
+    "title": "Что означает p-value",
+    "category": "statistics",
+    "topic": "inference",
+    "definition": "p-value — вероятность получить данные не менее экстремальные, чем наблюдаемые, при условии нулевой гипотезы и предпосылок статистической модели.",
+    "simple": "Это условная вероятность данных при модели H0, а не вероятность того, что H0 верна.",
+    "professional": "A p-value summarizes incompatibility of observed data with a specified null model under its assumptions; it is not effect size, posterior probability, or probability of replication.",
+    "formula": "p = P(T(data*) ≥ экстремальность наблюдаемой статистики | H0, assumptions)",
+    "example": "Малое p-value может быть вызвано малым эффектом при большой выборке; оцени также интервал и практический размер эффекта.",
+    "code": "При двухстороннем тесте «не менее экстремальные» данные учитывают обе хвостовые области согласно выбранной статистике.",
+    "typicalError": "Говорить «вероятность, что H0 истинна, равна p».",
+    "nuance": "Точное определение экстремальности определяется статистическим тестом и его альтернативой.",
+    "interview": "Что можно и нельзя заключить из p=0.03?",
+    "sources": [
+      {
+        "title": "NIST: p-values",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
+      }
+    ],
+    "related": [
+      "statistics-standard-error",
+      "ab-testing-design"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "stats-pvalue-001",
+      "stats-correlation-001",
+      "stats-ci-interpretation-001",
+      "stats-multiple-001",
+      "statistics-pvalue-conditional-001"
+    ]
+  },
+  {
+    "id": "statistics-standard-error",
+    "title": "Стандартное отклонение и стандартная ошибка",
+    "category": "statistics",
+    "topic": "sampling",
+    "definition": "SD описывает разброс наблюдений; SE описывает неопределённость оценки по выборке, часто стандартное отклонение её выборочного распределения.",
+    "simple": "SD — насколько различаются люди в данных; SE — насколько точно оценено среднее.",
+    "professional": "For an independent sample, estimated SE of the mean is s/√n under standard assumptions. Dependence, weights, clustering or complex sampling require adjusted variance estimates.",
+    "formula": "SE(mean) ≈ s/√n для независимых наблюдений",
+    "example": "При s=12 и n=36 оценка SE равна 12/6=2.",
+    "code": "se = sample_sd / math.sqrt(n)",
+    "typicalError": "Показывать SD как стандартную ошибку среднего либо делить s на n.",
+    "nuance": "Увеличение n снижает SE приблизительно с корнем из n, но не обязательно уменьшает вариативность популяции.",
+    "interview": "Как меняется SE при увеличении выборки в четыре раза?",
+    "sources": [
+      {
+        "title": "NIST: Confidence limits for the mean",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
+      }
+    ],
+    "related": [
+      "statistics-p-value"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "statistics-standard-error-numeric-001"
+    ]
+  },
+  {
+    "id": "probability-bayes",
+    "title": "Теорема Байеса и базовая частота",
+    "category": "probability",
+    "topic": "conditional-probability",
+    "definition": "Теорема Байеса связывает апостериорную вероятность события с условной вероятностью наблюдения и базовой вероятностью события.",
+    "simple": "Положительный тест надо интерпретировать с учётом того, насколько распространено состояние до теста.",
+    "professional": "P(A|B)=P(B|A)P(A)/P(B), with P(B) obtained by total probability over relevant cases.",
+    "formula": "P(A|B)=P(B|A)P(A)/[P(B|A)P(A)+P(B|¬A)P(¬A)]",
+    "example": "При prevalence 1%, sensitivity 90%, specificity 90%, PPV=0.009/(0.009+0.099)=8.33%.",
+    "code": "numerator = sensitivity * prevalence\nppv = numerator / (numerator + (1-specificity)*(1-prevalence))",
+    "typicalError": "Приравнивать sensitivity к вероятности заболевания после положительного результата.",
+    "nuance": "Результат зависит от prevalence целевой популяции и характеристик теста в этой популяции.",
+    "interview": "Почему точность теста 90% не означает PPV 90% при редком событии?",
+    "sources": [
+      {
+        "title": "OpenStax: Two basic rules of probability",
+        "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability"
+      }
+    ],
+    "related": [],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "probability-independent-001",
+      "probability-bayes-test-numeric-001"
+    ]
+  },
+  {
+    "id": "ab-testing-design",
+    "title": "Основные этапы A/B-теста",
+    "category": "ab-testing",
+    "topic": "experimentation",
+    "definition": "A/B-тест — контролируемый эксперимент, сравнивающий заранее определённые варианты на единицах, распределённых по плану.",
+    "simple": "До запуска зафиксируй гипотезу, метрику, единицу рандомизации, объём/длительность и правило решения.",
+    "professional": "Specify estimand, randomization/analysis unit, primary metric, guardrails, MDE, error rates/power, assignment and exposure logging, sample-size/stopping approach, and a preplanned analysis. Diagnose SRM before interpreting treatment effects.",
+    "formula": "Decision combines estimated effect and uncertainty with predefined practical threshold and guardrails.",
+    "example": "Отклонение распределения 50/50 проверяют на SRM/assignment/logging issue; само по себе оно не доказывает эффект варианта.",
+    "code": "Не подменяй заранее заданный анализ многократным просмотром p-value без корректировки дизайна.",
+    "typicalError": "Менять primary metric или правило остановки после просмотра результатов.",
+    "nuance": "Наблюдательная конверсия и причинный эффект эксперимента — разные утверждения; единица должна учитывать interference.",
+    "interview": "Что проверишь при сильном mismatch между планом и фактическим ratio вариантов?",
+    "sources": [
+      {
+        "title": "Microsoft Research: alerting in experimentation platform",
+        "url": "https://www.microsoft.com/en-us/research/articles/alerting-in-microsofts-experimentation-platform-exp/"
+      }
+    ],
+    "related": [
+      "statistics-p-value",
+      "statistics-standard-error"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "ab-srm-001",
+      "ab-test-randomization-unit-001"
+    ]
+  },
+  {
+    "id": "product-arpu-ltv",
+    "title": "ARPU, ARPPU и LTV",
+    "category": "product-analytics",
+    "topic": "revenue",
+    "definition": "ARPU делит выручку на определённую базу пользователей за период; ARPPU использует платящих пользователей; LTV оценивает ценность пользователя за срок жизни согласно выбранной модели.",
+    "simple": "В знаменателе ARPU — все пользователи заданной группы; у ARPPU — только платящие.",
+    "professional": "These metrics require explicit population, time window, revenue recognition, refunds, currency and cohort definitions. LTV may be realized cohort revenue to date or a modeled lifetime estimate; formulas are not interchangeable.",
+    "formula": "ARPU(period)=revenue(period)/users(period); ARPPU= revenue/unique paying users",
+    "example": "120 000 ₽ / 3 000 active users = 40 ₽ ARPU only under the stated monthly definitions.",
+    "code": "Не сравнивай ARPU разных отчётов, пока не сверил окно и знаменатель.",
+    "typicalError": "Путать ARPU с ARPPU или трактовать прогнозный LTV как фактически полученную выручку.",
+    "nuance": "Для LTV в простых моделях часто применяются assumptions о retention и марже; проверяй горизонт и discounting.",
+    "interview": "Какие определения нужно уточнить перед сравнением ARPU двух продуктов?",
+    "sources": [
+      {
+        "title": "Amplitude: Revenue LTV chart metrics",
+        "url": "https://amplitude.com/docs/analytics/charts/revenue-ltv/revenue-ltv-track-new-user-monetization"
+      }
+    ],
+    "related": [],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "product-retention-001",
+      "product-conversion-numeric-001",
+      "product-arpu-numeric-001"
+    ]
+  },
+  {
+    "id": "ml-precision-recall",
+    "title": "Precision, Recall и F1",
+    "category": "machine-learning",
+    "topic": "classification-metrics",
+    "definition": "Precision — доля истинно положительных среди положительных предсказаний; recall — доля найденных положительных среди всех реальных положительных.",
+    "simple": "Precision отвечает «насколько чисты найденные?», recall — «сколько нужных нашли?».",
+    "professional": "Precision=TP/(TP+FP), recall=TP/(TP+FN), F1 is their harmonic mean. Threshold changes the operating point; metric choice depends on error costs and prevalence.",
+    "formula": "F1=2·precision·recall/(precision+recall)",
+    "example": "15 true positives среди 20 positive predictions дают precision=75%.",
+    "code": "from sklearn.metrics import precision_score, recall_score, f1_score",
+    "typicalError": "Путать FP в precision и FN в recall или сравнивать метрики без указания threshold.",
+    "nuance": "При отсутствии positive predictions некоторые библиотеки требуют задать zero_division behaviour.",
+    "interview": "Какую метрику приоритизировать при дорогих ложноположительных тревогах и почему?",
+    "sources": [
+      {
+        "title": "scikit-learn precision, recall and F-measure",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics"
+      }
+    ],
+    "related": [],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": [
+      "ml-leakage-001",
+      "ml-precision-recall-001"
+    ]
+  },
+  {
+    "id": "excel-lookup",
+    "title": "Поиск значения в таблице",
+    "category": "excel",
+    "topic": "lookup",
+    "definition": "Функции поиска находят строку по ключу и возвращают связанную величину; тип совпадения должен быть задан корректно.",
+    "simple": "Сначала убедись, что ключ уникален и одинаково типизирован, затем явно выбери точное совпадение.",
+    "professional": "Lookup functions may return first/last matches or require sort order depending on function and match mode. Data types, whitespace, duplicate keys and missing values affect correctness.",
+    "formula": "В Excel: XLOOKUP(lookup_value, lookup_array, return_array, if_not_found, match_mode)",
+    "example": "Для точного поиска ID укажи exact-match mode/default explicitly and provide an if_not_found result.",
+    "code": "=XLOOKUP(E2,A:A,C:C,\"не найдено\",0)",
+    "typicalError": "Считать аргумент match_mode=-1/1 автоматической проверкой сортировки либо включать binary search_mode=2/-2 на неотсортированном lookup_array: в бинарном поиске несортированные данные могут дать неверный результат.",
+    "nuance": "XLOOKUP по умолчанию ищет точное совпадение первым-последовательным поиском. Отдельно: binary search_mode=2/-2 требует соответствующей сортировки. Функция недоступна в Excel 2016/2019.",
+    "interview": "Как проверить, что lookup не вернул неоднозначное значение из-за дублей?",
+    "sources": [
+      {
+        "title": "Microsoft Support: XLOOKUP",
+        "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function"
+      }
+    ],
+    "related": [],
+    "reviewStatus": "pending",
+    "relatedQuestionIds": []
+  },
+  {
+    "id": "statistics-confidence-interval",
+    "title": "Доверительный интервал",
+    "category": "statistics",
+    "topic": "inference",
+    "definition": "Доверительный интервал — диапазон значений параметра, полученный процедурой с заданным частотным покрытием при повторении выборочного процесса.",
+    "simple": "95% относится к долгосрочной доле интервалов, построенных процедурой, которые накрывают фиксированный параметр.",
+    "professional": "For a frequentist 95% procedure under its assumptions, nominal coverage is 95% over repeated samples. A realized fixed interval is not generally assigned a 95% posterior probability without a Bayesian model.",
+    "formula": "оценка ± критическое значение × standard error (для подходящего метода)",
+    "example": "Интервал эффекта A/B включает 0: при выбранном уровне и модели данные не дают достаточных оснований исключить нулевой эффект; это не доказывает отсутствие эффекта.",
+    "code": "Строить интервал нужно тем же валидным методом, который соответствует дизайну и распределению данных.",
+    "typicalError": "Говорить, что после наблюдения вероятность фиксированного параметра в частотном CI равна 95%.",
+    "nuance": "Уровень покрытия не гарантирует корректность при нарушенных предпосылках, смещённой выборке или множественных сравнениях.",
+    "interview": "Как объяснить 95% CI нетехническому заказчику без вероятностной ошибки?",
+    "sources": [
+      {
+        "title": "NIST: What are confidence intervals?",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
+      }
+    ],
+    "related": [
+      "statistics-p-value"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": []
+  },
+  {
+    "id": "statistics-type-errors",
+    "title": "Ошибки первого и второго рода",
+    "category": "statistics",
+    "topic": "hypothesis-testing",
+    "definition": "Ошибка первого рода — отклонить истинную H0; ошибка второго рода — не отклонить ложную H0.",
+    "simple": "Первая — ложная тревога; вторая — пропущенный эффект.",
+    "professional": "Type I error probability is controlled by the test level under assumptions. Type II error depends on the alternative/effect, sample size, variance and design; power is 1−β for a specified alternative.",
+    "formula": "α = P(reject H0 | H0 true); β = P(fail to reject H0 | specified alternative); power=1−β",
+    "example": "Недостаточно мощный тест может не обнаружить практически важный эффект; это не подтверждает нулевой эффект.",
+    "code": "Размер выборки планируют с заданными α, power, MDE, variance and design assumptions.",
+    "typicalError": "Интерпретировать «не значимо» как доказательство отсутствия эффекта.",
+    "nuance": "Понижение α при прочих равных может увеличить β; размер выборки и дизайн влияют на trade-off.",
+    "interview": "Что означает power 80% и к какой альтернативе она относится?",
+    "sources": [
+      {
+        "title": "NIST statistical reference handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "related": [
+      "ab-testing-design"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": []
+  },
+  {
+    "id": "ab-mde-power",
+    "title": "MDE и мощность эксперимента",
+    "category": "ab-testing",
+    "topic": "experiment-design",
+    "definition": "MDE — минимальный эффект, который дизайн рассчитан обнаружить с заданными ошибками первого рода и мощностью при принятых предпосылках.",
+    "simple": "Это не гарантированный эффект и не порог ценности, а планировочная величина для размера выборки.",
+    "professional": "Power/sample-size calculations depend on outcome variance/base rate, allocation, alpha, target power, test sidedness, analysis and attrition assumptions. Practical significance must be evaluated separately.",
+    "formula": "Нужный размер выборки растёт при меньшем MDE и обычно зависит от σ², α, power.",
+    "example": "Снижение MDE вдвое при прочих равных часто требует существенно большей выборки; точный множитель зависит от модели и метрики.",
+    "code": "Перед запуском фиксируй MDE, power и метод расчёта вместе с владельцем метрики.",
+    "typicalError": "Выбирать MDE после просмотра результатов или принимать статистически значимый любой эффект за ценный.",
+    "nuance": "MDE определяется допущениями и не является границей между эффектом и его отсутствием.",
+    "interview": "Чем минимально обнаруживаемый эффект отличается от минимально полезного эффекта?",
+    "sources": [
+      {
+        "title": "NIST: power and sample size",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc2.htm"
+      }
+    ],
+    "related": [
+      "ab-testing-design",
+      "statistics-standard-error"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": []
+  },
+  {
+    "id": "product-retention",
+    "title": "Retention и churn",
+    "category": "product-analytics",
+    "topic": "retention",
+    "definition": "Retention измеряет возвращение/активность заданной когорты в определённом окне; churn — отток согласно явному событию или периоду неактивности.",
+    "simple": "Сначала определи «вернулся», когорту и окно; иначе проценты нельзя сравнить.",
+    "professional": "Retention definitions include classic N-day, unbounded and bracketed intervals; denominator, qualifying event, timezone, observation window and censoring must be declared. Churn definitions depend on contract/activity model.",
+    "formula": "D1 cohort retention = cohort users active on specified day / eligible cohort size",
+    "example": "Для cohort 200 пользователей, 50 вернувшихся в календарный D1: 25% при именно таком определении.",
+    "code": "При сравнении когорт учитывай, что поздние когорты могут быть right-censored.",
+    "typicalError": "Сравнивать retention, рассчитанный с разными окнами или событиями.",
+    "nuance": "Календарный D1 и 24-часовое окно после регистрации дают разные результаты.",
+    "interview": "Как бы ты определил weekly retention для B2B продукта с разной частотой использования?",
+    "sources": [
+      {
+        "title": "Amplitude retention analysis",
+        "url": "https://amplitude.com/docs/analytics/charts/retention-analysis"
+      }
+    ],
+    "related": [],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": []
+  },
+  {
+    "id": "sql-case",
+    "title": "CASE WHEN и условная агрегация",
+    "category": "sql",
+    "topic": "conditional-logic",
+    "definition": "CASE WHEN вычисляет условное выражение и возвращает значение первой подходящей ветви.",
+    "simple": "Это if/else внутри SQL-выражения.",
+    "professional": "CASE is an expression with ordered WHEN predicates and optional ELSE; result branches must resolve to a compatible type. Conditional aggregation often combines CASE with aggregate functions.",
+    "formula": "SUM(CASE WHEN predicate THEN 1 ELSE 0 END)",
+    "example": "Посчитать оплаченные заказы: SUM(CASE WHEN status='paid' THEN 1 ELSE 0 END).",
+    "code": "SELECT customer_id, SUM(CASE WHEN status='paid' THEN amount ELSE 0 END) AS paid_amount FROM orders GROUP BY customer_id;",
+    "typicalError": "Забыть ELSE и получить NULL для непопавших строк при последующей агрегации.",
+    "nuance": "SUM(CASE WHEN condition THEN amount END) игнорирует NULL; COALESCE/ELSE 0 меняет семантику для групп без совпадений.",
+    "interview": "Чем отличаются COUNT(CASE WHEN p THEN 1 END) и SUM(CASE WHEN p THEN 1 ELSE 0 END)?",
+    "sources": [
+      {
+        "title": "PostgreSQL conditional expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-conditional.html"
+      }
+    ],
+    "related": [
+      "sql-select",
+      "sql-null-count"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": []
+  },
+  {
+    "id": "ab-srm",
+    "title": "Sample Ratio Mismatch (SRM)",
+    "category": "ab-testing",
+    "topic": "experiment-diagnostics",
+    "definition": "SRM — статистически несовместимое с планом соотношение назначенных/наблюдаемых участников между вариантами, сигнализирующее проверить экспериментальную систему.",
+    "simple": "Если план был 50/50, а данные сильно и необъяснимо отличаются, сначала ищи сбой назначения или логирования.",
+    "professional": "An SRM alert compares observed allocation counts to expected assignment proportions under a suitable statistical test; mismatch is a diagnostic, not evidence of treatment effect or its cause.",
+    "formula": "χ² goodness-of-fit часто используется для сравнения observed и expected counts при условиях применимости.",
+    "example": "70/30 вместо запланированных 50/50 требует проверить eligibility, assignment, exposure, logging and sample-ratio assumptions; без n нельзя утверждать значимость.",
+    "code": "Разделяй назначение варианта, экспозицию и событие результата при аудите pipeline.",
+    "typicalError": "Игнорировать SRM или автоматически объявлять его доказательством эффекта.",
+    "nuance": "Порог и тест зависят от ожидаемых вероятностей и числа групп.",
+    "interview": "Что проверишь при SRM до интерпретации метрики?",
+    "sources": [
+      {
+        "title": "Microsoft Research experimentation platform alerting",
+        "url": "https://www.microsoft.com/en-us/research/articles/alerting-in-microsofts-experimentation-platform-exp/"
+      }
+    ],
+    "related": [
+      "ab-testing-design"
+    ],
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "relatedQuestionIds": []
+  }
+]

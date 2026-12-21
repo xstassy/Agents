@@ -1,0 +1,7 @@
+company,title,level,specialization,region,published_date,accessed_date,url,required_skills,additional_skills,tools,market,record_status
+Ресурсный центр ДЗМ,Аналитик данных,1–3 года,Data Analyst,Москва,2026-05-18,2026-12-20,https://hh.ru/vacancy/133219451,"SQL;Python;pandas;качество данных","DWH;ETL","SQL;Python;pandas",RU,search-result
+ГБУЗ ЦЛО ДЗМ,Аналитик данных,1–3 года,BI/Data Analyst,Москва,2026-05-21,2026-12-20,https://hh.ru/vacancy/129416754,"SQL;Excel;PowerQuery;Power BI;статистика","визуализация;Python/R","SQL;Excel;Power BI;Python",RU,search-result
+3Logic Group,Аналитик данных,1–3 года,Data Analyst,Москва,2026-11-02,2026-12-20,https://hh.ru/vacancy/133850959,"SQL;CTE;оконные функции;Python;BI","ETL;коммуникация","MS SQL;Power BI;Python",RU,search-result
+Служба занятости Москвы,Аналитик-разработчик DWH,3–6 лет,Analytics Engineering/DWH,Москва,2026-02-06,2026-12-20,https://hh.ru/vacancy/130250144,"SQL;Python;DWH;качество данных;ETL","Airflow;dbt;Git","Python;SQL;Airflow",RU,search-result
+Верный.Офис,Финансовый аналитик/аналитик БД,1–3 года,Finance/BI Analyst,Москва,2026-06-11,2026-12-20,https://hh.ru/vacancy/134090614,"SQL;Python;Excel;отчётность","DAX;Power Query;финансовый анализ","SQL;Excel;Python;Power BI",RU,search-result
+Google Careers,Vacancy-level sample not verified,NA,Mixed analytics,International,NA,2026-12-20,https://careers.google.com/jobs/results/?q=quantitative+analyst%2C+statistician,"SQL;статистика;Python/R in search snippets","project scope;quantitative analysis","SQL;Python;R",INT,excluded-from-vacancy-count

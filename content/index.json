@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "questionDirectories": ["questions/sql", "questions/python", "questions/pandas", "questions/numpy", "questions/statistics", "questions/probability", "questions/ab-testing", "questions/product-analytics", "questions/machine-learning", "questions/excel", "questions/bi", "questions/data-engineering", "questions/git"],
+  "theoryDirectory": "theory",
+  "schema": "schemas/question.schema.json",
+  "stableIdPolicy": "Question IDs are stable slugs; never derive from array order. Keep category files authoritative and use src/lib/questionBank.ts as application index."
+}

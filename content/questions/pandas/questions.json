@@ -1,0 +1,266 @@
+[
+  {
+    "id": "pandas-merge-inner-001",
+    "version": 1,
+    "language": "ru",
+    "category": "pandas",
+    "topic": "merge",
+    "level": "junior-plus",
+    "difficulty": 2,
+    "type": "code-output",
+    "question": "Левый DataFrame содержит key: [1, 2], правый key: [2, 3]. Сколько строк даст pd.merge(left, right, on=\"key\", how=\"inner\")?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0"
+      },
+      {
+        "id": "b",
+        "text": "1"
+      },
+      {
+        "id": "c",
+        "text": "2"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Внутреннее соединение оставляет только совпавшие ключи; общим является key=2, значит одна строка.",
+    "optionExplanations": {
+      "a": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "b": "Верный вариант.",
+      "c": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Inner join — пересечение ключей.",
+    "sources": [
+      {
+        "title": "pandas — Merge, join, concatenate",
+        "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "pandas.merge",
+    "subtopic": "Merge",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "pandas-merge"
+    ]
+  },
+  {
+    "id": "pandas-loc-iloc-001",
+    "version": 1,
+    "language": "ru",
+    "category": "pandas",
+    "topic": "indexing",
+    "subtopic": "Label vs position",
+    "skillId": "pandas.indexing.loc-iloc",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "У DataFrame индекс меток [10, 20, 30]. Как получить строку с меткой индекса 20?",
+    "options": [
+      {
+        "id": "a",
+        "text": "df.iloc[20]"
+      },
+      {
+        "id": "b",
+        "text": "df.loc[20]"
+      },
+      {
+        "id": "c",
+        "text": "df.loc[1]"
+      },
+      {
+        "id": "d",
+        "text": "df.iloc['20']"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "loc выбирает по метке индекса, поэтому для метки 20 используют df.loc[20]. iloc использует целочисленную позицию: для второй строки это позиция 1.",
+    "optionExplanations": {
+      "a": "iloc трактует 20 как позицию и обычно выйдет за границы.",
+      "b": "Верно: 20 — label индекса.",
+      "c": "loc ищет label 1, а не позицию второй строки.",
+      "d": "iloc принимает позицию, не строковую метку."
+    },
+    "hint": "Сопоставь имя метода с label или integer location.",
+    "typicalError": "Считать целочисленную метку индексом позиции.",
+    "relatedTheory": [
+      "pandas-loc-iloc"
+    ],
+    "sources": [
+      {
+        "title": "pandas indexing and selecting data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "pandas-transform-shape-001",
+    "version": 1,
+    "language": "ru",
+    "category": "pandas",
+    "topic": "groupby",
+    "subtopic": "Transform shape",
+    "skillId": "pandas.groupby.transform",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "code-output",
+    "question": "Для df с четырьмя строками, groupby('team')['score'].transform('mean') вернёт результат какой длины? Предполагается обычный Series без удаления строк.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Одна строка на каждую группу"
+      },
+      {
+        "id": "b",
+        "text": "Четыре значения, выровненных по исходным строкам"
+      },
+      {
+        "id": "c",
+        "text": "Одно скалярное среднее"
+      },
+      {
+        "id": "d",
+        "text": "Длину числа уникальных score"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "GroupBy.transform возвращает результат, выровненный с исходными строками, поэтому длина равна четырём; среднее группы повторяется для каждой соответствующей строки.",
+    "optionExplanations": {
+      "a": "Это ближе к агрегированному результату, не transform.",
+      "b": "Верно: transform сохраняет размерность по строкам.",
+      "c": "Это мог бы быть общий aggregate, но не transform.",
+      "d": "Число уникальных значений не определяет длину transform."
+    },
+    "hint": "Отличи agg (сводка по группам) от transform (результат по строкам).",
+    "typicalError": "Ожидать от transform одну строку на каждую группу.",
+    "relatedTheory": [
+      "pandas-agg-transform"
+    ],
+    "sources": [
+      {
+        "title": "pandas GroupBy: split-apply-combine",
+        "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+      }
+    ],
+    "estimatedSeconds": 55,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "pandas-merge-duplicate-keys-001",
+    "version": 1,
+    "language": "ru",
+    "category": "pandas",
+    "topic": "merge",
+    "subtopic": "Many-to-many key multiplicity",
+    "skillId": "pandas.merge.duplicate-keys",
+    "level": "middle-plus",
+    "difficulty": 4,
+    "type": "numeric",
+    "question": "В left ключ k встречается 2 раза, в right ключ k встречается 3 раза, других ключей нет. Сколько строк для k даст inner merge по этому ключу?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 6,
+    "tolerance": 0,
+    "unit": "строк",
+    "explanation": "Для дубликатов ключа many-to-many merge создаёт все сочетания совпавших строк. Для k это 2 × 3 = 6 строк.",
+    "optionExplanations": {},
+    "hint": "Каждая из двух левых строк сочетается с каждой из трёх правых.",
+    "typicalError": "Считать, что merge автоматически дедуплицирует ключи.",
+    "relatedTheory": [
+      "pandas-merge"
+    ],
+    "sources": [
+      {
+        "title": "pandas merging, join and concatenate",
+        "url": "https://pandas.pydata.org/docs/user_guide/merging.html"
+      }
+    ],
+    "estimatedSeconds": 50,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "pandas-groupby-agg-count-001",
+    "version": 1,
+    "language": "ru",
+    "category": "pandas",
+    "topic": "groupby",
+    "subtopic": "Aggregation and missing values",
+    "skillId": "pandas.groupby.agg",
+    "level": "junior-plus",
+    "difficulty": 3,
+    "type": "numeric",
+    "question": "В группе scores=[10, NaN, 20] чему равно pandas Series.mean() для этой группы при стандартном skipna=True?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 15,
+    "tolerance": 0,
+    "explanation": "Стандартное mean пропускает NaN: (10+20)/2=15.",
+    "optionExplanations": {},
+    "hint": "Сколько числовых наблюдений участвует в среднем при skipna=True?",
+    "typicalError": "Включать NaN как ноль или делить сумму на число всех строк.",
+    "relatedTheory": [
+      "pandas-agg-transform"
+    ],
+    "sources": [
+      {
+        "title": "pandas missing data",
+        "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "pandas-loc-slice-inclusive-001",
+    "version": 1,
+    "language": "ru",
+    "category": "pandas",
+    "topic": "indexing",
+    "subtopic": "Inclusive label slices",
+    "skillId": "pandas.indexing.loc-slice",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "numeric",
+    "question": "У Series индекс меток [10,20,30,40]. Сколько значений выберет s.loc[20:30] при уникальном упорядоченном индексе?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 2,
+    "tolerance": 0,
+    "unit": "значения",
+    "explanation": "Label slice в .loc включает обе границы: метки 20 и 30, всего два значения.",
+    "optionExplanations": {},
+    "hint": "У .loc label-slice конечная метка включается.",
+    "typicalError": "Переносить stop-exclusive семантику Python slices на label-based .loc.",
+    "relatedTheory": [
+      "pandas-loc-iloc"
+    ],
+    "sources": [
+      {
+        "title": "pandas indexing and selecting data",
+        "url": "https://pandas.pydata.org/docs/user_guide/indexing.html"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "pending"
+  }
+]

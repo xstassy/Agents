@@ -1,0 +1,632 @@
+[
+  {
+    "id": "sql-window-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "window-functions",
+    "level": "junior-plus",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "В последовательности рангов значения сортировки равны: 10, 10, 8. Какой результат вернёт DENSE_RANK() по убыванию?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1, 1, 3"
+      },
+      {
+        "id": "b",
+        "text": "1, 1, 2"
+      },
+      {
+        "id": "c",
+        "text": "1, 2, 3"
+      },
+      {
+        "id": "d",
+        "text": "0, 0, 1"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "DENSE_RANK присваивает одинаковый ранг равным значениям и не оставляет пропусков: две десятки получают ранг 1, восьмёрка — 2.",
+    "optionExplanations": {
+      "a": "Это результат RANK(): после двух строк с рангом 1 следующий ранг — 3.",
+      "b": "Верно: DENSE_RANK не пропускает следующий ранг.",
+      "c": "Это соответствует ROW_NUMBER, который нумерует строки отдельно.",
+      "d": "Ранжирование начинается с 1, а не с 0."
+    },
+    "hint": "Сравните поведение RANK и DENSE_RANK при равных значениях.",
+    "sources": [
+      {
+        "title": "PostgreSQL — Window Functions",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      }
+    ],
+    "dialect": "postgresql",
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "sql.window-functions",
+    "subtopic": "Window Functions",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "sql-select"
+    ]
+  },
+  {
+    "id": "sql-null-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "null",
+    "level": "junior",
+    "difficulty": 1,
+    "type": "single-choice",
+    "question": "Как правильно выбрать строки, где столбец email не задан (NULL)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "WHERE email = NULL"
+      },
+      {
+        "id": "b",
+        "text": "WHERE email IS NULL"
+      },
+      {
+        "id": "c",
+        "text": "WHERE email == NULL"
+      },
+      {
+        "id": "d",
+        "text": "WHERE email IN (NULL)"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "NULL обозначает неизвестное/отсутствующее значение и проверяется предикатами IS NULL или IS NOT NULL, а не обычным равенством.",
+    "optionExplanations": {
+      "a": "Сравнение с NULL через = даёт UNKNOWN, не TRUE.",
+      "b": "Корректная проверка отсутствующего значения.",
+      "c": "== не является стандартным оператором SQL; NULL всё равно нужно проверять IS NULL.",
+      "d": "IN с NULL не даёт обычной проверки на NULL."
+    },
+    "hint": "Для NULL в SQL предусмотрен специальный предикат.",
+    "sources": [
+      {
+        "title": "PostgreSQL — Comparison Functions and Operators",
+        "url": "https://www.postgresql.org/docs/current/functions-comparison.html"
+      }
+    ],
+    "dialect": "postgresql",
+    "estimatedSeconds": 35,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "sql.null",
+    "subtopic": "Null",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "sql-select"
+    ]
+  },
+  {
+    "id": "sql-where-having-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "group-by-having",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "Какое условие фильтрует уже агрегированные группы после GROUP BY?",
+    "options": [
+      {
+        "id": "a",
+        "text": "WHERE"
+      },
+      {
+        "id": "b",
+        "text": "HAVING"
+      },
+      {
+        "id": "c",
+        "text": "ON"
+      },
+      {
+        "id": "d",
+        "text": "ORDER BY"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "HAVING фильтрует строки результата группировки по агрегатным условиям; WHERE отбирает строки до группировки.",
+    "optionExplanations": {
+      "a": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "b": "Верный вариант.",
+      "c": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Нужно отфильтровать результат COUNT(*) после GROUP BY.",
+    "sources": [
+      {
+        "title": "PostgreSQL — SELECT",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "sql.group-by-having",
+    "subtopic": "Group By Having",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "sql-select"
+    ]
+  },
+  {
+    "id": "sql-left-join-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "joins",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "В таблице users две строки, в events одна совпадающая строка. Что сохранит LEFT JOIN users → events?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Только совпавшую строку"
+      },
+      {
+        "id": "b",
+        "text": "Обе строки users; у несовпавшей справа будут NULL"
+      },
+      {
+        "id": "c",
+        "text": "Только несовпавшую строку"
+      },
+      {
+        "id": "d",
+        "text": "Декартово произведение"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "LEFT JOIN сохраняет все строки левой таблицы; для отсутствующего совпадения правые столбцы заполняются NULL.",
+    "optionExplanations": {
+      "a": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "b": "Верный вариант.",
+      "c": "Это отвлекающий вариант; он не следует из определения или условия.",
+      "d": "Это отвлекающий вариант; он не следует из определения или условия."
+    },
+    "hint": "Какая таблица стоит слева от JOIN?",
+    "sources": [
+      {
+        "title": "PostgreSQL — Table Expressions",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "sql.joins",
+    "subtopic": "Joins",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "sql-select"
+    ]
+  },
+  {
+    "id": "sql-count-null-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "aggregate-functions",
+    "subtopic": "COUNT with NULL",
+    "skillId": "sql.aggregate.count-null",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "numeric",
+    "question": "В таблице events три строки, значения amount: 10, NULL, 20. Чему равен COUNT(amount) в PostgreSQL?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 2,
+    "tolerance": 0,
+    "unit": "строки",
+    "explanation": "COUNT(expression) считает только строки, где expression не NULL. Из трёх строк две имеют значение amount, поэтому результат 2.",
+    "optionExplanations": {},
+    "hint": "Сравни COUNT(column) с COUNT(*): NULL не считается для выражения.",
+    "typicalError": "Путать COUNT(column) и COUNT(*).",
+    "relatedTheory": [
+      "sql-null-count"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL aggregate functions",
+        "url": "https://www.postgresql.org/docs/current/functions-aggregate.html"
+      }
+    ],
+    "dialect": "PostgreSQL 19",
+    "estimatedSeconds": 40,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "sql-join-multiplicity-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "joins",
+    "subtopic": "Many-to-one join multiplicity",
+    "skillId": "sql.joins.row-multiplication",
+    "level": "junior-plus",
+    "difficulty": 2,
+    "type": "numeric",
+    "question": "В таблице orders одна строка с customer_id=7. В customers есть две строки с тем же customer_id (данные не уникальны). Сколько строк вернёт INNER JOIN по customer_id для этой строки orders?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 2,
+    "tolerance": 0,
+    "unit": "строки",
+    "explanation": "Каждая совпавшая пара строк образует строку результата. Одна строка orders совпадает с двумя строками customers, значит получается две строки.",
+    "optionExplanations": {},
+    "hint": "Посчитай число совпадений на правой стороне для одной строки слева.",
+    "typicalError": "Предполагать, что JOIN сам устраняет дубликаты.",
+    "relatedTheory": [
+      "sql-joins"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL table expressions and joins",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      }
+    ],
+    "dialect": "PostgreSQL 19",
+    "estimatedSeconds": 50,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "sql-union-all-semantics-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "set-operations",
+    "subtopic": "UNION ALL",
+    "skillId": "sql.set-operations.union-all",
+    "level": "intern",
+    "difficulty": 1,
+    "type": "true-false",
+    "question": "Если обе части запроса возвращают одну и ту же строку, UNION ALL сохраняет обе копии строки.",
+    "options": [
+      {
+        "id": "true",
+        "text": "Верно"
+      },
+      {
+        "id": "false",
+        "text": "Неверно"
+      }
+    ],
+    "correctAnswers": [
+      "true"
+    ],
+    "explanation": "UNION ALL объединяет результаты и сохраняет дубликаты. Удаление дубликатов выполняет UNION.",
+    "optionExplanations": {
+      "true": "Да: ALL не выполняет удаление дубликатов.",
+      "false": "Это описание UNION без ALL."
+    },
+    "hint": "Сравни семантику UNION и UNION ALL.",
+    "typicalError": "Считать UNION ALL синонимом UNION.",
+    "relatedTheory": [
+      "sql-select"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL combining queries",
+        "url": "https://www.postgresql.org/docs/current/queries-union.html"
+      }
+    ],
+    "dialect": "PostgreSQL 19",
+    "estimatedSeconds": 35,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "sql-matching-query-order-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "query-processing",
+    "subtopic": "Query clauses and grouping",
+    "skillId": "sql.query-processing.clauses",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "matching",
+    "question": "Сопоставь SQL-операцию с её ролью в обработке запроса.",
+    "options": [
+      {
+        "id": "where",
+        "text": "WHERE | фильтрация исходных строк"
+      },
+      {
+        "id": "group",
+        "text": "GROUP BY | формирование групп"
+      },
+      {
+        "id": "having",
+        "text": "HAVING | фильтрация групп"
+      }
+    ],
+    "correctAnswers": [
+      "where:where",
+      "group:group",
+      "having:having"
+    ],
+    "explanation": "WHERE фильтрует строки до агрегации; GROUP BY задаёт группы; HAVING фильтрует группы после агрегации.",
+    "optionExplanations": {
+      "where": "WHERE фильтрует исходные строки до группировки.",
+      "group": "GROUP BY формирует агрегируемые группы по ключам.",
+      "having": "HAVING фильтрует уже сформированные группы, в том числе по агрегатам."
+    },
+    "hint": "Условие по агрегату вроде COUNT(*) относится к группам.",
+    "typicalError": "Применять HAVING к фильтрации исходных строк без агрегации.",
+    "relatedTheory": [
+      "sql-where-having"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL SELECT",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    ],
+    "dialect": "PostgreSQL 19",
+    "estimatedSeconds": 60,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "sql-short-text-cte-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "common-table-expressions",
+    "subtopic": "CTE terminology",
+    "skillId": "sql.cte.name",
+    "level": "intern",
+    "difficulty": 1,
+    "type": "short-text",
+    "question": "Как обычно называют именованный временный результат, объявленный через WITH в одном SQL-запросе? Ответь одним термином.",
+    "options": [],
+    "correctAnswers": [
+      "CTE"
+    ],
+    "acceptedAnswers": [
+      "CTE",
+      "common table expression",
+      "общие табличные выражения"
+    ],
+    "explanation": "CTE (common table expression) задаёт именованный результат запроса в секции WITH, доступный последующим частям этого оператора.",
+    "optionExplanations": {},
+    "hint": "Аббревиатура из трёх букв для WITH-выражения.",
+    "typicalError": "Путать CTE с постоянной таблицей или временной таблицей сессии.",
+    "relatedTheory": [
+      "sql-select"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL SELECT and WITH",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    ],
+    "dialect": "PostgreSQL 19",
+    "estimatedSeconds": 40,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "sql-group-filter-having-002",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "group-by-having",
+    "subtopic": "Filtering groups",
+    "skillId": "sql.aggregation.having-filter",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "Нужно вывести product_id, у которых суммарно продано больше 100 единиц. Какое условие подходит после GROUP BY product_id?",
+    "options": [
+      {
+        "id": "a",
+        "text": "WHERE SUM(quantity) > 100"
+      },
+      {
+        "id": "b",
+        "text": "HAVING SUM(quantity) > 100"
+      },
+      {
+        "id": "c",
+        "text": "ORDER BY SUM(quantity) > 100"
+      },
+      {
+        "id": "d",
+        "text": "ON SUM(quantity) > 100"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Сумма вычисляется на уровне групп, поэтому фильтр по агрегату задаётся HAVING.",
+    "optionExplanations": {
+      "a": "WHERE фильтрует исходные строки до агрегации.",
+      "b": "Верно: HAVING отбирает группы по агрегату.",
+      "c": "ORDER BY задаёт сортировку, не фильтр.",
+      "d": "ON относится к условию соединения таблиц."
+    },
+    "hint": "Условие использует итог SUM для каждой группы.",
+    "typicalError": "Указывать агрегатную функцию в WHERE того же уровня.",
+    "relatedTheory": [
+      "sql-where-having"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL SELECT",
+        "url": "https://www.postgresql.org/docs/current/sql-select.html"
+      }
+    ],
+    "dialect": "PostgreSQL 19",
+    "estimatedSeconds": 45,
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "sql-lag-previous-row-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "window-functions",
+    "subtopic": "LAG and deterministic ordering",
+    "skillId": "sql.window.lag",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "code-output",
+    "question": "В таблице metrics: (day=1,value=5), (day=2,value=8). Что вернёт LAG(value) OVER (ORDER BY day) для строки day=2?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "NULL"
+      },
+      {
+        "id": "d",
+        "text": "13"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "LAG берёт значение из предыдущей строки в порядке окна. Для day=2 предыдущая строка имеет value=5.",
+    "optionExplanations": {
+      "a": "Верно: значение предыдущей строки по day.",
+      "b": "Это значение текущей строки.",
+      "c": "NULL был бы у первой строки при отсутствии предшественника и default.",
+      "d": "LAG не суммирует значения."
+    },
+    "hint": "Смотри на предыдущую строку, не на текущую.",
+    "typicalError": "Путать LAG с текущим значением или накопительной суммой.",
+    "relatedTheory": [
+      "sql-windows"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL window functions",
+        "url": "https://www.postgresql.org/docs/current/functions-window.html"
+      }
+    ],
+    "dialect": "PostgreSQL 19",
+    "estimatedSeconds": 50,
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "sql-count-case-numeric-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "conditional-logic",
+    "subtopic": "Conditional counting",
+    "skillId": "sql.case.conditional-count",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "numeric",
+    "question": "В таблице 5 строк. Для трёх строк status='paid', для остальных status='open'. Сколько вернёт SUM(CASE WHEN status='paid' THEN 1 ELSE 0 END)?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 3,
+    "tolerance": 0,
+    "unit": "строки",
+    "explanation": "Для трёх paid-строк выражение даёт 1, для двух остальных — 0; сумма равна 3.",
+    "optionExplanations": {},
+    "hint": "Посчитай число единиц, созданных условием.",
+    "typicalError": "Считать все строки, а не только строки, для которых predicate истинно.",
+    "relatedTheory": [
+      "sql-case"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL conditional expressions",
+        "url": "https://www.postgresql.org/docs/current/functions-conditional.html"
+      }
+    ],
+    "dialect": "PostgreSQL 19",
+    "estimatedSeconds": 45,
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "sql-window-frame-peers-001",
+    "version": 1,
+    "language": "ru",
+    "category": "sql",
+    "topic": "window-functions",
+    "subtopic": "Window frame with ORDER BY",
+    "skillId": "sql.window.frame-peers",
+    "level": "senior",
+    "difficulty": 4,
+    "type": "multiple-choice",
+    "question": "В PostgreSQL для SUM(x) OVER (ORDER BY day) без явного frame какие утверждения важны? Выбери все верные.",
+    "options": [
+      {
+        "id": "a",
+        "text": "При ORDER BY frame по умолчанию обычно идёт от начала partition до текущей строки и её peers"
+      },
+      {
+        "id": "b",
+        "text": "Одинаковые значения day могут получить одинаковую сумму frame из-за peers"
+      },
+      {
+        "id": "c",
+        "text": "Результат всегда является общей суммой всей таблицы"
+      },
+      {
+        "id": "d",
+        "text": "Внешний ORDER BY не нужен, потому что оконный ORDER BY сортирует итоговый вывод"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "При упорядоченном окне стандартный frame включает строки от начала partition до текущей строки и peers текущей строки. Оконный ORDER BY не задаёт гарантированный финальный порядок вывода.",
+    "optionExplanations": {
+      "a": "Соответствует default frame PostgreSQL при ORDER BY.",
+      "b": "Peer rows входят в один frame при равных sort keys.",
+      "c": "Общая сумма по partition требует соответствующего frame без ограничения до текущей группы.",
+      "d": "Для гарантированного порядка результата нужен внешний ORDER BY."
+    },
+    "hint": "Проверь default frame и различие между оконной сортировкой и сортировкой результата.",
+    "typicalError": "Неявно считать окно полным partition при наличии ORDER BY.",
+    "relatedTheory": [
+      "sql-windows"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL window functions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      }
+    ],
+    "dialect": "PostgreSQL 19",
+    "estimatedSeconds": 75,
+    "reviewStatus": "pending"
+  }
+]

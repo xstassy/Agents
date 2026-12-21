@@ -1,0 +1,179 @@
+[
+  {
+    "id": "product-retention-001",
+    "version": 1,
+    "language": "ru",
+    "category": "product-analytics",
+    "topic": "retention",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "single-choice",
+    "question": "В продукте 200 новых пользователей зарегистрировались в понедельник. Во вторник вернулись 50 из них. Какова D1 retention для этой когорты при определении «вернулся на следующий календарный день»?",
+    "options": [
+      {
+        "id": "a",
+        "text": "25%"
+      },
+      {
+        "id": "b",
+        "text": "4%"
+      },
+      {
+        "id": "c",
+        "text": "50%"
+      },
+      {
+        "id": "d",
+        "text": "Нельзя рассчитать без выручки"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "D1 retention = вернувшиеся на следующий день / пользователи когорты = 50 / 200 = 25%. Важно заранее зафиксировать календарное или скользящее окно и событие возвращения.",
+    "optionExplanations": {
+      "a": "50 / 200 = 0,25, то есть 25%. ",
+      "b": "Это отношение размера когорты к вернувшимся, а не retention.",
+      "c": "Половина вернулась бы при 100 вернувшихся из 200.",
+      "d": "Для retention нужна активность, не выручка."
+    },
+    "hint": "Числитель — вернувшиеся пользователи; знаменатель — исходная когорта.",
+    "sources": [
+      {
+        "title": "Amplitude — Retention analysis",
+        "url": "https://amplitude.com/docs/analytics/charts/retention-analysis"
+      }
+    ],
+    "estimatedSeconds": 40,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "skillId": "product-analytics.retention",
+    "subtopic": "Retention",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "product-arpu-ltv"
+    ]
+  },
+  {
+    "id": "product-conversion-numeric-001",
+    "version": 1,
+    "language": "ru",
+    "category": "product-analytics",
+    "topic": "conversion-rate",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "numeric",
+    "question": "Из 250 посетителей целевое действие совершили 50. Рассчитай конверсию в процентах.",
+    "options": [],
+    "correctAnswers": [],
+    "explanation": "Конверсия = 50 / 250 × 100% = 20%. В знаменателе — все посетители заданной когорты; в практике важно явно зафиксировать окно и событие.",
+    "optionExplanations": {},
+    "hint": "Раздели число совершивших действие на исходную аудиторию.",
+    "sources": [
+      {
+        "title": "Amplitude — Conversion analysis",
+        "url": "https://amplitude.com/docs/analytics/charts/funnel-analysis"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20",
+    "expectedNumeric": 20,
+    "tolerance": 0.01,
+    "unit": "%",
+    "skillId": "product-analytics.conversion-rate",
+    "subtopic": "Conversion Rate",
+    "typicalError": "Путать определение и его условия применения.",
+    "relatedTheory": [
+      "product-arpu-ltv"
+    ]
+  },
+  {
+    "id": "product-arpu-numeric-001",
+    "version": 1,
+    "language": "ru",
+    "category": "product-analytics",
+    "topic": "revenue-metrics",
+    "subtopic": "ARPU calculation",
+    "skillId": "product.arpu.calculation",
+    "level": "junior",
+    "difficulty": 2,
+    "type": "numeric",
+    "question": "В когорте из 3 000 новых пользователей суммарная накопленная выручка за выбранный месяц составила 120 000 ₽. По этому определению cohort ARPU чему равен?",
+    "options": [],
+    "correctAnswers": [],
+    "expectedNumeric": 40,
+    "tolerance": 0,
+    "unit": "₽/пользователь",
+    "explanation": "При указанном определении cohort ARPU = накопленная выручка когорты / размер когорты = 120 000 / 3 000 = 40 ₽ на пользователя. ARPPU использовал бы только paying users.",
+    "optionExplanations": {},
+    "hint": "Раздели месячную выручку на заданное число активных пользователей.",
+    "typicalError": "Заменять пользователей на платящих без явного основания (это меняет метрику к ARPPU).",
+    "relatedTheory": [
+      "product-arpu-ltv"
+    ],
+    "sources": [
+      {
+        "title": "Amplitude: Revenue LTV chart definitions",
+        "url": "https://amplitude.com/docs/analytics/charts/revenue-ltv/revenue-ltv-track-new-user-monetization"
+      }
+    ],
+    "estimatedSeconds": 45,
+    "reviewStatus": "verified",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "id": "product-retention-window-001",
+    "version": 1,
+    "language": "ru",
+    "category": "product-analytics",
+    "topic": "retention",
+    "subtopic": "Calendar day vs rolling window",
+    "skillId": "product.retention.window-definition",
+    "level": "middle",
+    "difficulty": 3,
+    "type": "single-choice",
+    "question": "Когорта зарегистрировалась в 23:50. Пользователь вернулся через 20 минут в тот же календарный день. В метрике D1 defined as activity on the next calendar date, засчитывается ли это как D1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Да, потому что прошло 20 минут"
+      },
+      {
+        "id": "b",
+        "text": "Нет: по заданному календарному определению активность была в тот же день; в 24-hour rolling definition результат мог бы отличаться"
+      },
+      {
+        "id": "c",
+        "text": "Да, если пользователь сделал любое событие"
+      },
+      {
+        "id": "d",
+        "text": "Определить невозможно даже при заданной формуле"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Условие задаёт календарный D1: требуется событие на следующей календарной дате. Возврат через 20 минут до полуночи не удовлетворяет этому определению. Скользящее 24-часовое окно было бы другим определением.",
+    "optionExplanations": {
+      "a": "Это логика rolling window, не указанного календарного D1.",
+      "b": "Точно следует из заданного окна и одновременно отмечает отличие альтернативной методологии.",
+      "c": "Событие было в тот же календарный день.",
+      "d": "Определение в условии задано явно."
+    },
+    "hint": "Сопоставь timestamp возвращения с календарной датой регистрации.",
+    "typicalError": "Смешивать календарное окно и 24 часа после регистрации.",
+    "relatedTheory": [
+      "product-retention"
+    ],
+    "sources": [
+      {
+        "title": "Amplitude retention analysis",
+        "url": "https://amplitude.com/docs/analytics/charts/retention-analysis"
+      }
+    ],
+    "estimatedSeconds": 60,
+    "reviewStatus": "pending"
+  }
+]
