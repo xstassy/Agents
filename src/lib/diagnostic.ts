@@ -20,7 +20,7 @@ export function publishedQuestions(bank: Question[]) { return bank.filter(q => q
 /** Deterministic balanced coverage first; difficulty is interleaved, with no question reuse. */
 export function selectDiagnosticQuestions(bank: Question[], settings: DiagnosticSettings, limit?: number): Question[] {
  const available = publishedQuestions(bank).filter(q => (allowedBySpecialty[settings.specialization || 'general'] ?? allowedBySpecialty.general).includes(categorySkill[q.category] ?? q.category));
- const size = Math.min(limit ?? (settings.mode === 'quick' ? 12 : 35), available.length);
+ const size = Math.min(limit ?? (settings.mode === 'quick' ? 15 : 60), available.length);
  const skills = [...new Set(available.map(q => categorySkill[q.category] ?? q.category))];
  const selected: Question[] = []; const remaining = [...available];
  while(selected.length < size && remaining.length) {

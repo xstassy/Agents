@@ -8,9 +8,9 @@ test('new guest can skip the optional welcome and start regular practice',async(
 test('new guest completes a short diagnostic and sees a data-derived result',async({page})=>{
  await clearForNewGuest(page);await page.goto('./');await page.getByRole('button',{name:/Начать диагностику|Start diagnostic/}).click();
  await expect(page.getByText(/35 опубликованных вопросов|35 published questions/)).toBeVisible();await page.getByRole('button',{name:/Начать диагностику|Start diagnostic/}).last().click();
- for(let i=0;i<12;i++){await expect(page.getByRole('heading',{name:new RegExp(`Вопрос ${i+1} / 12|Question ${i+1} / 12`)})).toBeVisible();await page.getByRole('button',{name:/Пропустить|Skip/}).click()}
+ for(let i=0;i<15;i++){await expect(page.getByRole('heading',{name:new RegExp(`Вопрос ${i+1} / 15|Question ${i+1} / 15`)})).toBeVisible();await page.getByRole('button',{name:/Пропустить|Skip/}).click()}
  await expect(page.getByRole('heading',{name:/Твои абилки|Your skills/})).toBeVisible();await expect(page.getByText(/Недостаточно данных|Not enough data/).first()).toBeVisible();
- const history=await page.evaluate(()=>JSON.parse(localStorage.getItem('abilka-diagnostics-v1')||'[]'));expect(history).toHaveLength(1);expect(history[0].questionIds).toHaveLength(12);expect(history[0].answers).toHaveLength(12);
+ const history=await page.evaluate(()=>JSON.parse(localStorage.getItem('abilka-diagnostics-v1')||'[]'));expect(history).toHaveLength(1);expect(history[0].questionIds).toHaveLength(15);expect(history[0].answers).toHaveLength(15);
 });
 test('an unfinished diagnostic resumes after reload with prior answers preserved',async({page})=>{
  await clearForNewGuest(page);await page.goto('./');await page.getByRole('button',{name:/Начать диагностику|Start diagnostic/}).click();await page.getByRole('button',{name:/Начать диагностику|Start diagnostic/}).last().click();
