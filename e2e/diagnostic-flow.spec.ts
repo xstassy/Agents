@@ -16,6 +16,6 @@ test('an unfinished diagnostic resumes after reload with prior answers preserved
  await clearForNewGuest(page);await page.goto('./#/diagnostic');await page.getByRole('button',{name:/Начать диагностику|Start diagnostic/}).click();await page.getByRole('button',{name:/Начать диагностику|Start diagnostic/}).last().click();
  const option=page.locator('.diag-option').first();if(await option.count())await option.click();else if(await page.locator('.diag-question select').count())await page.locator('.diag-question select').first().selectOption({index:1});else await page.locator('.diag-question input').fill('test');
  await page.getByRole('button',{name:/Далее|Next/}).click();await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('abilka-active-diagnostic-v1')||'{}').answers?.length)).toBe(1);
- await page.goto('./#/diagnostic');await expect(page.getByText(/Есть незавершённая диагностика|An unfinished diagnostic is saved/)).toBeVisible();
+ await page.reload();await expect(page.getByText(/Есть незавершённая диагностика|An unfinished diagnostic is saved/)).toBeVisible();
  await page.getByRole('button',{name:/Продолжить диагностику|Resume diagnostic/}).click();await expect(page.getByRole('heading',{name:/Вопрос 2 \/|Question 2 \/ /})).toBeVisible();expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('abilka-active-diagnostic-v1')||'{}').answers?.length)).toBe(1);
 });
