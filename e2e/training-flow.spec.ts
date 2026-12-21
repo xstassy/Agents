@@ -8,7 +8,7 @@ test('E01/E20 first entrance and responsive navigation across required viewports
   await page.setViewportSize({width,height});await cleanGuest(page);await page.goto('./');
   await expect(page.getByText(/Гостевой профиль|Guest profile/)).toBeVisible();
   if(width<=760) await page.getByRole('button',{name:'Menu'}).click();
-  await page.getByRole('button',{name:/База знаний|Knowledge base/}).click();await expect(page.getByRole('heading',{name:/База знаний|Knowledge base/})).toBeVisible();
+  await page.getByRole('button',{name:/База знаний|Knowledge base/}).click();await expect(page.getByRole('heading',{name:/База знаний|Knowledge base/,level:2})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
  }
  expect(errors).toEqual([]);
@@ -44,7 +44,8 @@ test('E06/E13/E14 one skipped session is recorded, result opens and replay creat
 
 test('E15 reload offers recovery; E18/E19 language and theme persist; E16 export controls render',async({page})=>{
  await cleanGuest(page);await page.goto('./');await page.getByRole('button',{name:/Тренировка|Practice/}).click();await page.getByRole('button',{name:/Start practice|Начать тренировку/}).click();await page.locator('.te-option').first().click();
- await page.reload();await page.getByRole('button',{name:/Тренировка|Practice/}).click();await expect(page.getByText(/unfinished session is available|осталась незавершённая/i)).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>localStorage.getItem('abilka-active-session-v1'))).not.toBeNull();
+ await page.reload();await page.getByRole('button',{name:/Тренировка|Practice/}).click();await expect(page.getByText(/Есть незавершённая тренировка|An unfinished session is available/i)).toBeVisible();
  await page.getByRole('button',{name:/Resume|Продолжить/}).click();await expect(page.locator('.te-question h2')).toBeVisible();
  page.once('dialog',dialog=>dialog.accept());await page.getByRole('button',{name:/Exit|Выйти/}).click();await page.getByRole('button',{name:/Settings|Настройки/}).click();
  await expect(page.getByText(/Export progress|Экспорт прогресса/)).toBeVisible();await expect(page.getByText(/Import progress|Импорт прогресса/)).toBeVisible();
