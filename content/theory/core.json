@@ -33,7 +33,8 @@
       "sql-left-join-001",
       "sql-union-all-semantics-001",
       "sql-short-text-cte-001"
-    ]
+    ],
+    "professionalEn": "For a typical SELECT, the logical order is FROM, WHERE, GROUP BY, HAVING, output-expression evaluation, DISTINCT, ORDER BY, then LIMIT/OFFSET. The optimizer may change the physical plan while preserving semantics."
   },
   {
     "id": "sql-where-having",
@@ -62,7 +63,8 @@
     "verifiedAt": "2026-12-20",
     "relatedQuestionIds": [
       "sql-matching-query-order-001"
-    ]
+    ],
+    "professionalEn": "WHERE filters the virtual table before aggregation; HAVING is evaluated on the formed groups and may contain aggregate conditions."
   },
   {
     "id": "sql-joins",
@@ -91,7 +93,8 @@
     "verifiedAt": "2026-12-20",
     "relatedQuestionIds": [
       "sql-join-multiplicity-001"
-    ]
+    ],
+    "professionalEn": "Result multiplicity depends on key cardinality. LEFT JOIN preserves left-side rows without a match and fills right-side fields with NULL; duplicate keys are not automatically removed."
   },
   {
     "id": "sql-null-count",
@@ -120,7 +123,8 @@
     "verifiedAt": "2026-12-20",
     "relatedQuestionIds": [
       "sql-count-null-001"
-    ]
+    ],
+    "professionalEn": "In PostgreSQL, COUNT(*) returns the number of input rows, while COUNT(any) counts input values that are not NULL. Most aggregates also ignore NULL."
   },
   {
     "id": "sql-windows",
@@ -147,7 +151,8 @@
     ],
     "reviewStatus": "verified",
     "verifiedAt": "2026-12-20",
-    "relatedQuestionIds": []
+    "relatedQuestionIds": [],
+    "professionalEn": "OVER defines a partition and ordering. ROW_NUMBER assigns unique consecutive numbers; RANK leaves gaps after ties; DENSE_RANK does not."
   },
   {
     "id": "python-mutability",
@@ -156,7 +161,7 @@
     "topic": "objects",
     "definition": "Изменяемый объект может менять своё содержимое после создания; присваивание связывает имя с объектом, не копируя его.",
     "simple": "После b=a обе переменные указывают на один список; изменение через b видно через a.",
-    "professional": "Assignment binds a target name to an object. Для изменяемых контейнеров aliasing влияет на наблюдаемое состояние; list.copy() делает поверхностную копию внешнего контейнера, но не рекурсивно копирует вложенные объекты.",
+    "professional": "Присваивание связывает имя переменной с объектом. Для изменяемых контейнеров наличие нескольких ссылок на один объект влияет на наблюдаемое состояние; list.copy() создаёт поверхностную копию внешнего контейнера, но не копирует рекурсивно вложенные объекты.",
     "formula": "a = b ⇒ id(a) == id(b) для простого присваивания существующего объекта",
     "example": "a=[1]; b=a; b.append(2) приводит к a == [1,2].",
     "code": "a = [[1]]\nb = a.copy()\nb[0].append(2)  # вложенный список общий",
@@ -185,7 +190,8 @@
       "python-mutable-default-code-error-001",
       "python-list-comprehension-output-001",
       "python-fill-blank-immutable-001"
-    ]
+    ],
+    "professionalEn": "Assignment binds a variable name to an object. For mutable containers, multiple references to the same object affect its observable state; list.copy() makes a shallow copy of the outer container but does not recursively copy nested objects."
   },
   {
     "id": "python-comprehensions",
@@ -194,7 +200,7 @@
     "topic": "iteration",
     "definition": "List comprehension строит список; generator expression вычисляет элементы лениво по мере итерации.",
     "simple": "Квадратные скобки материализуют значения сразу, круглые скобки дают итератор-генератор.",
-    "professional": "Comprehension создаёт контейнер и занимает память пропорционально размеру результата; generator expression сохраняет состояние итерации и производит значения по запросу.",
+    "professional": "Выражение-генератор создаёт контейнер и занимает память пропорционально размеру результата; генераторное выражение сохраняет состояние итерации и выдаёт значения по запросу.",
     "formula": "[f(x) for x in xs if p(x)] — список; (f(x) for x in xs if p(x)) — генератор",
     "example": "Для больших потоков суммирование генератора позволяет не хранить промежуточный список.",
     "code": "sum(x*x for x in range(1_000_000))",
@@ -212,7 +218,8 @@
     ],
     "reviewStatus": "verified",
     "verifiedAt": "2026-12-20",
-    "relatedQuestionIds": []
+    "relatedQuestionIds": [],
+    "professionalEn": "A comprehension creates a container and uses memory proportional to the result size; a generator expression retains iteration state and produces values on demand."
   },
   {
     "id": "pandas-loc-iloc",
@@ -221,7 +228,7 @@
     "topic": "indexing",
     "definition": ".loc выбирает по меткам, .iloc — по целочисленным позициям оси.",
     "simple": "loc — label, iloc — номер места с нуля.",
-    "professional": ".loc допускает label-based selectors и boolean arrays; label slices включают оба конца. .iloc uses integer positions and follows Python/NumPy slice stop-exclusion semantics.",
+    "professional": ".loc принимает селекторы по меткам и булевы массивы; срез по меткам включает обе границы. .iloc использует целочисленные позиции и, как срезы Python и NumPy, не включает конечную позицию stop.",
     "formula": "df.loc[label] ≠ обязательно df.iloc[position]",
     "example": "При index=[10,20,30] df.loc[20] берёт метку 20, df.iloc[1] — вторую строку.",
     "code": "df.loc[20, 'score']\ndf.iloc[1, 0]",
@@ -241,7 +248,8 @@
     "verifiedAt": "2026-12-20",
     "relatedQuestionIds": [
       "pandas-loc-iloc-001"
-    ]
+    ],
+    "professionalEn": ".loc accepts label-based selectors and boolean arrays; label slices include both endpoints. .iloc uses integer positions and, like Python and NumPy slices, excludes the stop position."
   },
   {
     "id": "pandas-agg-transform",
@@ -250,7 +258,7 @@
     "topic": "groupby",
     "definition": "agg сводит группы, transform возвращает вычисление, выровненное с исходными строками, apply предназначен для более общего пользовательского преобразования.",
     "simple": "agg уменьшает данные до сводки; transform оставляет строк столько же, сколько было.",
-    "professional": "GroupBy aggregation produces group-level summaries. Transform returns a like-indexed result for group-wise broadcast/transformation. Built-in grouped operations are usually preferable to Python UDF apply for performance and predictable shape.",
+    "professional": "Агрегация GroupBy формирует сводные значения по группам. Transform возвращает результат, выровненный по исходным строкам, для группового преобразования или распространения значения. Встроенные групповые операции обычно быстрее и дают более предсказуемую форму результата, чем пользовательская функция в apply.",
     "formula": "n входных строк → transform → n значений; agg → обычно по одному результату на группу",
     "example": "groupby('team')['score'].transform('mean') повторяет среднее команды в каждой её строке.",
     "code": "df['team_mean'] = df.groupby('team')['score'].transform('mean')",
@@ -271,7 +279,8 @@
     "verifiedAt": "2026-12-20",
     "relatedQuestionIds": [
       "pandas-transform-shape-001"
-    ]
+    ],
+    "professionalEn": "GroupBy aggregation produces group-level summaries. Transform returns a result aligned with the original rows for group-wise broadcasting or transformation. Built-in grouped operations are usually faster and have more predictable output shapes than a custom function passed to apply."
   },
   {
     "id": "pandas-merge",
@@ -280,7 +289,7 @@
     "topic": "merge",
     "definition": "merge сопоставляет строки DataFrame по ключам; повторяющиеся ключи могут создавать комбинации строк.",
     "simple": "Если по одному ключу в левой таблице две строки, а в правой три, результат many-to-many содержит шесть пар.",
-    "professional": "For an inner merge, matching duplicate key groups yield the Cartesian product of rows within each key. Validate expected cardinality with validate= when the data model permits.",
+    "professional": "При inner merge совпадающие группы повторяющихся ключей образуют декартово произведение строк внутри каждой группы ключей. Если модель данных это допускает, ожидаемую кратность можно проверить параметром validate=.",
     "formula": "m left rows × n right rows = m·n result rows for a matching key",
     "example": "Два левых и три правых наблюдения для одного ключа дают 6 строк.",
     "code": "left.merge(right, on='id', how='inner', validate='many_to_many')",
@@ -301,7 +310,8 @@
     "relatedQuestionIds": [
       "pandas-merge-inner-001",
       "pandas-merge-duplicate-keys-001"
-    ]
+    ],
+    "professionalEn": "In an inner merge, matching groups of duplicate keys form the Cartesian product of rows within each key. When the data model permits, validate expected cardinality with validate=."
   },
   {
     "id": "numpy-broadcasting",
@@ -310,7 +320,7 @@
     "topic": "arrays",
     "definition": "Broadcasting согласует совместимые формы массивов для поэлементных операций без обязательного физического копирования данных.",
     "simple": "NumPy выравнивает формы справа; размеры совместимы, если равны или один из них равен 1.",
-    "professional": "Trailing dimensions are compared pairwise. Missing leading dimensions are treated as 1; any unequal aligned dimensions where neither equals 1 cause ValueError. Output uses the maximum size along each aligned axis.",
+    "professional": "Размерности сравниваются попарно справа налево. Отсутствующие ведущие размерности считаются равными 1; если сравниваемые размерности различаются и ни одна из них не равна 1, возникает ValueError. По каждой оси размер результата равен наибольшему из совместимых размеров.",
     "formula": "Совместимость: d1=d2 или d1=1 или d2=1",
     "example": "(2,3)+(3,) → (2,3); (2,3)+(4,) несовместимы.",
     "code": "np.array([[1,2,3],[4,5,6]]) + np.array([10,20,30])",
@@ -328,7 +338,8 @@
     "verifiedAt": "2026-12-20",
     "relatedQuestionIds": [
       "numpy-broadcasting-output-001"
-    ]
+    ],
+    "professionalEn": "Dimensions are compared pairwise from right to left. Missing leading dimensions are treated as 1; unequal aligned dimensions where neither is 1 raise ValueError. Along each axis, the output uses the largest compatible dimension."
   },
   {
     "id": "statistics-p-value",
@@ -362,7 +373,8 @@
       "stats-ci-interpretation-001",
       "stats-multiple-001",
       "statistics-pvalue-conditional-001"
-    ]
+    ],
+    "professionalEn": "A p-value summarizes how incompatible the observed data are with a specified null model, assuming its conditions hold. It is not an effect size, a posterior probability, or the probability that the result will replicate."
   },
   {
     "id": "statistics-standard-error",
@@ -391,7 +403,8 @@
     "verifiedAt": "2026-12-20",
     "relatedQuestionIds": [
       "statistics-standard-error-numeric-001"
-    ]
+    ],
+    "professionalEn": "For an independent sample, the estimated standard error of the mean is s/√n under standard assumptions. Dependence, weights, clustering, or complex sampling require an adjusted variance estimate."
   },
   {
     "id": "probability-bayes",
@@ -400,7 +413,7 @@
     "topic": "conditional-probability",
     "definition": "Теорема Байеса связывает апостериорную вероятность события с условной вероятностью наблюдения и базовой вероятностью события.",
     "simple": "Положительный тест надо интерпретировать с учётом того, насколько распространено состояние до теста.",
-    "professional": "P(A|B)=P(B|A)P(A)/P(B), with P(B) obtained by total probability over relevant cases.",
+    "professional": "P(A|B)=P(B|A)P(A)/P(B), где P(B) вычисляется по формуле полной вероятности для релевантных случаев.",
     "formula": "P(A|B)=P(B|A)P(A)/[P(B|A)P(A)+P(B|¬A)P(¬A)]",
     "example": "При prevalence 1%, sensitivity 90%, specificity 90%, PPV=0.009/(0.009+0.099)=8.33%.",
     "code": "numerator = sensitivity * prevalence\nppv = numerator / (numerator + (1-specificity)*(1-prevalence))",
@@ -419,7 +432,8 @@
     "relatedQuestionIds": [
       "probability-independent-001",
       "probability-bayes-test-numeric-001"
-    ]
+    ],
+    "professionalEn": "P(A|B)=P(B|A)P(A)/P(B), where P(B) is obtained by applying the law of total probability to the relevant cases."
   },
   {
     "id": "ab-testing-design",
@@ -428,7 +442,7 @@
     "topic": "experimentation",
     "definition": "A/B-тест — контролируемый эксперимент, сравнивающий заранее определённые варианты на единицах, распределённых по плану.",
     "simple": "До запуска зафиксируй гипотезу, метрику, единицу рандомизации, объём/длительность и правило решения.",
-    "professional": "Specify estimand, randomization/analysis unit, primary metric, guardrails, MDE, error rates/power, assignment and exposure logging, sample-size/stopping approach, and a preplanned analysis. Diagnose SRM before interpreting treatment effects.",
+    "professional": "Заранее зафиксируйте оцениваемый эффект, единицу рандомизации и анализа, основную метрику, защитные метрики, MDE, уровень ошибки и мощность, назначение вариантов, логирование экспозиции, расчёт выборки и правило остановки, а также план анализа. До интерпретации эффекта проверьте SRM.",
     "formula": "Decision combines estimated effect and uncertainty with predefined practical threshold and guardrails.",
     "example": "Отклонение распределения 50/50 проверяют на SRM/assignment/logging issue; само по себе оно не доказывает эффект варианта.",
     "code": "Не подменяй заранее заданный анализ многократным просмотром p-value без корректировки дизайна.",
@@ -450,7 +464,8 @@
     "relatedQuestionIds": [
       "ab-srm-001",
       "ab-test-randomization-unit-001"
-    ]
+    ],
+    "professionalEn": "Specify the estimand, randomization and analysis units, primary metric, guardrails, MDE, error rate and power, assignment and exposure logging, sample-size and stopping approach, and a preplanned analysis. Check for SRM before interpreting treatment effects."
   },
   {
     "id": "product-arpu-ltv",
@@ -459,7 +474,7 @@
     "topic": "revenue",
     "definition": "ARPU делит выручку на определённую базу пользователей за период; ARPPU использует платящих пользователей; LTV оценивает ценность пользователя за срок жизни согласно выбранной модели.",
     "simple": "В знаменателе ARPU — все пользователи заданной группы; у ARPPU — только платящие.",
-    "professional": "These metrics require explicit population, time window, revenue recognition, refunds, currency and cohort definitions. LTV may be realized cohort revenue to date or a modeled lifetime estimate; formulas are not interchangeable.",
+    "professional": "Для этих метрик нужно явно определить совокупность пользователей, период, правила признания выручки, возвраты, валюту и когорту. LTV может означать фактическую выручку когорты на текущую дату либо модельную оценку за весь срок жизни; эти формулы не взаимозаменяемы.",
     "formula": "ARPU(period)=revenue(period)/users(period); ARPPU= revenue/unique paying users",
     "example": "120 000 ₽ / 3 000 active users = 40 ₽ ARPU only under the stated monthly definitions.",
     "code": "Не сравнивай ARPU разных отчётов, пока не сверил окно и знаменатель.",
@@ -479,7 +494,8 @@
       "product-retention-001",
       "product-conversion-numeric-001",
       "product-arpu-numeric-001"
-    ]
+    ],
+    "professionalEn": "These metrics require explicit population, time-window, revenue-recognition, refund, currency, and cohort definitions. LTV may mean realized cohort revenue to date or a modeled lifetime estimate; the formulas are not interchangeable."
   },
   {
     "id": "ml-precision-recall",
@@ -488,7 +504,7 @@
     "topic": "classification-metrics",
     "definition": "Precision — доля истинно положительных среди положительных предсказаний; recall — доля найденных положительных среди всех реальных положительных.",
     "simple": "Precision отвечает «насколько чисты найденные?», recall — «сколько нужных нашли?».",
-    "professional": "Precision=TP/(TP+FP), recall=TP/(TP+FN), F1 is their harmonic mean. Threshold changes the operating point; metric choice depends on error costs and prevalence.",
+    "professional": "Precision=TP/(TP+FP), recall=TP/(TP+FN), а F1 — их гармоническое среднее. Порог классификации меняет рабочую точку; выбор метрики зависит от цены ошибок и распространённости класса.",
     "formula": "F1=2·precision·recall/(precision+recall)",
     "example": "15 true positives среди 20 positive predictions дают precision=75%.",
     "code": "from sklearn.metrics import precision_score, recall_score, f1_score",
@@ -507,7 +523,8 @@
     "relatedQuestionIds": [
       "ml-leakage-001",
       "ml-precision-recall-001"
-    ]
+    ],
+    "professionalEn": "Precision=TP/(TP+FP), recall=TP/(TP+FN), and F1 is their harmonic mean. The classification threshold changes the operating point; metric choice depends on error costs and class prevalence."
   },
   {
     "id": "excel-lookup",
@@ -558,7 +575,8 @@
     ],
     "reviewStatus": "verified",
     "verifiedAt": "2026-12-20",
-    "relatedQuestionIds": []
+    "relatedQuestionIds": [],
+    "professionalEn": "For a frequentist 95% interval procedure under its assumptions, nominal coverage is 95% over repeated samples. A realized fixed interval is not generally assigned a 95% posterior probability without a Bayesian model."
   },
   {
     "id": "statistics-type-errors",
@@ -567,7 +585,7 @@
     "topic": "hypothesis-testing",
     "definition": "Ошибка первого рода — отклонить истинную H0; ошибка второго рода — не отклонить ложную H0.",
     "simple": "Первая — ложная тревога; вторая — пропущенный эффект.",
-    "professional": "Type I error probability is controlled by the test level under assumptions. Type II error depends on the alternative/effect, sample size, variance and design; power is 1−β for a specified alternative.",
+    "professional": "При выполнении предпосылок теста вероятность ошибки первого рода контролируется выбранным уровнем значимости. Ошибка второго рода зависит от альтернативы и размера эффекта, объёма выборки, дисперсии и плана исследования; мощность равна 1−β для заданной альтернативы.",
     "formula": "α = P(reject H0 | H0 true); β = P(fail to reject H0 | specified alternative); power=1−β",
     "example": "Недостаточно мощный тест может не обнаружить практически важный эффект; это не подтверждает нулевой эффект.",
     "code": "Размер выборки планируют с заданными α, power, MDE, variance and design assumptions.",
@@ -585,7 +603,8 @@
     ],
     "reviewStatus": "verified",
     "verifiedAt": "2026-12-20",
-    "relatedQuestionIds": []
+    "relatedQuestionIds": [],
+    "professionalEn": "Under the test assumptions, the probability of a Type I error is controlled by the selected significance level. Type II error depends on the alternative and effect size, sample size, variance, and design; power is 1−β for a specified alternative."
   },
   {
     "id": "ab-mde-power",
@@ -594,7 +613,7 @@
     "topic": "experiment-design",
     "definition": "MDE — минимальный эффект, который дизайн рассчитан обнаружить с заданными ошибками первого рода и мощностью при принятых предпосылках.",
     "simple": "Это не гарантированный эффект и не порог ценности, а планировочная величина для размера выборки.",
-    "professional": "Power/sample-size calculations depend on outcome variance/base rate, allocation, alpha, target power, test sidedness, analysis and attrition assumptions. Practical significance must be evaluated separately.",
+    "professional": "Расчёт мощности и объёма выборки зависит от дисперсии или базовой доли исхода, распределения по вариантам, уровня значимости, целевой мощности, одностороннего или двустороннего теста, метода анализа и предположений об отсеивании наблюдений. Практическую значимость эффекта следует оценивать отдельно.",
     "formula": "Нужный размер выборки растёт при меньшем MDE и обычно зависит от σ², α, power.",
     "example": "Снижение MDE вдвое при прочих равных часто требует существенно большей выборки; точный множитель зависит от модели и метрики.",
     "code": "Перед запуском фиксируй MDE, power и метод расчёта вместе с владельцем метрики.",
@@ -613,7 +632,8 @@
     ],
     "reviewStatus": "verified",
     "verifiedAt": "2026-12-20",
-    "relatedQuestionIds": []
+    "relatedQuestionIds": [],
+    "professionalEn": "Power and sample-size calculations depend on outcome variance or baseline rate, allocation, alpha, target power, test sidedness, analysis, and attrition assumptions. Practical significance should be evaluated separately."
   },
   {
     "id": "product-retention",
@@ -622,7 +642,7 @@
     "topic": "retention",
     "definition": "Retention измеряет возвращение/активность заданной когорты в определённом окне; churn — отток согласно явному событию или периоду неактивности.",
     "simple": "Сначала определи «вернулся», когорту и окно; иначе проценты нельзя сравнить.",
-    "professional": "Retention definitions include classic N-day, unbounded and bracketed intervals; denominator, qualifying event, timezone, observation window and censoring must be declared. Churn definitions depend on contract/activity model.",
+    "professional": "Определения retention включают классический N-дневный показатель, вариант «когда-либо после N-го дня» и интервалы возврата. Необходимо зафиксировать знаменатель, целевое событие, часовой пояс, окно наблюдения и цензурирование. Определение оттока зависит от модели подписки или активности продукта.",
     "formula": "D1 cohort retention = cohort users active on specified day / eligible cohort size",
     "example": "Для cohort 200 пользователей, 50 вернувшихся в календарный D1: 25% при именно таком определении.",
     "code": "При сравнении когорт учитывай, что поздние когорты могут быть right-censored.",
@@ -638,7 +658,8 @@
     "related": [],
     "reviewStatus": "verified",
     "verifiedAt": "2026-12-20",
-    "relatedQuestionIds": []
+    "relatedQuestionIds": [],
+    "professionalEn": "Retention definitions include classic N-day, unbounded, and bracketed intervals. Declare the denominator, qualifying event, timezone, observation window, and censoring. Churn definitions depend on the contract or activity model."
   },
   {
     "id": "sql-case",
@@ -647,7 +668,7 @@
     "topic": "conditional-logic",
     "definition": "CASE WHEN вычисляет условное выражение и возвращает значение первой подходящей ветви.",
     "simple": "Это if/else внутри SQL-выражения.",
-    "professional": "CASE is an expression with ordered WHEN predicates and optional ELSE; result branches must resolve to a compatible type. Conditional aggregation often combines CASE with aggregate functions.",
+    "professional": "CASE — выражение с упорядоченными условиями WHEN и необязательной веткой ELSE; типы результатов всех веток должны быть совместимы. Условная агрегация часто сочетает CASE с агрегатными функциями.",
     "formula": "SUM(CASE WHEN predicate THEN 1 ELSE 0 END)",
     "example": "Посчитать оплаченные заказы: SUM(CASE WHEN status='paid' THEN 1 ELSE 0 END).",
     "code": "SELECT customer_id, SUM(CASE WHEN status='paid' THEN amount ELSE 0 END) AS paid_amount FROM orders GROUP BY customer_id;",
@@ -666,7 +687,8 @@
     ],
     "reviewStatus": "verified",
     "verifiedAt": "2026-12-20",
-    "relatedQuestionIds": []
+    "relatedQuestionIds": [],
+    "professionalEn": "CASE is an expression with ordered WHEN predicates and an optional ELSE branch; result branches must have compatible types. Conditional aggregation often combines CASE with aggregate functions."
   },
   {
     "id": "ab-srm",
@@ -675,7 +697,7 @@
     "topic": "experiment-diagnostics",
     "definition": "SRM — статистически несовместимое с планом соотношение назначенных/наблюдаемых участников между вариантами, сигнализирующее проверить экспериментальную систему.",
     "simple": "Если план был 50/50, а данные сильно и необъяснимо отличаются, сначала ищи сбой назначения или логирования.",
-    "professional": "An SRM alert compares observed allocation counts to expected assignment proportions under a suitable statistical test; mismatch is a diagnostic, not evidence of treatment effect or its cause.",
+    "professional": "Сигнал SRM сравнивает наблюдаемое распределение участников с ожидаемыми долями назначения с помощью подходящего статистического теста. Несоответствие — повод для диагностики, а не свидетельство эффекта варианта или его причины.",
     "formula": "χ² goodness-of-fit часто используется для сравнения observed и expected counts при условиях применимости.",
     "example": "70/30 вместо запланированных 50/50 требует проверить eligibility, assignment, exposure, logging and sample-ratio assumptions; без n нельзя утверждать значимость.",
     "code": "Разделяй назначение варианта, экспозицию и событие результата при аудите pipeline.",
@@ -693,6 +715,7 @@
     ],
     "reviewStatus": "verified",
     "verifiedAt": "2026-12-20",
-    "relatedQuestionIds": []
+    "relatedQuestionIds": [],
+    "professionalEn": "An SRM alert compares observed allocation counts with expected assignment proportions using a suitable statistical test. A mismatch is a diagnostic signal, not evidence of a treatment effect or its cause."
   }
 ]
