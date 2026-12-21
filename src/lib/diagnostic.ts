@@ -17,7 +17,7 @@ const categorySkill: Record<string, string> = { sql:'sql', python:'python', pand
 const labels: Record<string,string> = {sql:'SQL',python:'Python',pandas:'pandas',statistics:'Статистика и вероятность','ab-testing':'A/B-тестирование','product-analytics':'Продуктовая аналитика','machine-learning':'Machine Learning'};
 const allowedBySpecialty: Record<string,string[]> = { 'data-analyst':['sql','python','pandas','statistics','ab-testing','product-analytics'], 'product-analyst':['sql','statistics','ab-testing','product-analytics'], 'bi-analyst':['sql','statistics','product-analytics'], 'marketing-analyst':['sql','statistics','ab-testing','product-analytics'], general:['sql','python','pandas','statistics','ab-testing','product-analytics'] };
 export function publishedQuestions(bank: Question[]) { return bank.filter(q => q.reviewStatus === 'verified'); }
-/** Deterministic balanced selection: skill coverage first, then difficulty spread, without replacement. */
+/** Deterministic balanced coverage first; difficulty is interleaved, with no question reuse. */
 export function selectDiagnosticQuestions(bank: Question[], settings: DiagnosticSettings, limit?: number): Question[] {
  const available = publishedQuestions(bank).filter(q => (allowedBySpecialty[settings.specialization || 'general'] ?? allowedBySpecialty.general).includes(categorySkill[q.category] ?? q.category));
  const size = Math.min(limit ?? (settings.mode === 'quick' ? 12 : 35), available.length);
@@ -25,15 +25,23 @@ export function selectDiagnosticQuestions(bank: Question[], settings: Diagnostic
  const selected: Question[] = []; const remaining = [...available];
  while(selected.length < size && remaining.length) {
   const counts = new Map(skills.map(s => [s, selected.filter(q => (categorySkill[q.category] ?? q.category) === s).length]));
-  remaining.sort((a,b) => (counts.get(categorySkill[a.category] ?? a.category)! - counts.get(categorySkill[b.category] ?? b.category)!) || (a.difficulty-b.difficulty) || a.id.localeCompare(b.id));
   const remainingSkills = [...new Set(remaining.map(q => categorySkill[q.category] ?? q.category))];
   const minCount = Math.min(...remainingSkills.map(s => counts.get(s) ?? 0));
   const eligible = remaining.filter(q => (counts.get(categorySkill[q.category] ?? q.category) ?? 0) === minCount);
   const next = eligible[Math.floor(Math.random()*eligible.length)]!;
   selected.push(next); remaining.splice(remaining.indexOf(next),1);
  }
- // Spread difficulty across the selected set while keeping every question unique.
  return selected.sort((a,b) => a.difficulty-b.difficulty || a.id.localeCompare(b.id));
+}
+/** Reorders only the not-yet-seen items toward a slightly harder/easier next item after a response. */
+export function adaptUpcomingQuestions(questionIds:string[],nextIndex:number,answers:DiagnosticAnswer[],bank:Question[]):string[] {
+ const last=answers[answers.length-1];if(!last||nextIndex>=questionIds.length)return questionIds;
+ const current=bank.find(q=>q.id===last.questionId);if(!current)return questionIds;
+ const target=Math.max(1,Math.min(4,current.difficulty+(last.outcome==='correct'?1:last.outcome==='incorrect'?-1:0)));
+ const prefix=questionIds.slice(0,nextIndex),upcoming=questionIds.slice(nextIndex);
+ const lookup=new Map(bank.map(q=>[q.id,q]));
+ upcoming.sort((a,b)=>Math.abs((lookup.get(a)?.difficulty??target)-target)-Math.abs((lookup.get(b)?.difficulty??target)-target)||a.localeCompare(b));
+ return [...prefix,...upcoming];
 }
 export function scoreDiagnostic(session: DiagnosticSession, bank: Question[]): DiagnosticHistory {
  const questions = new Map(publishedQuestions(bank).map(q=>[q.id,q]));
