@@ -50,7 +50,7 @@ test('E15 reload offers recovery; E18/E19 language and theme persist; E16 export
  page.once('dialog',dialog=>dialog.accept());await page.getByRole('button',{name:/Exit|Выйти/}).click();await page.getByRole('button',{name:/Settings|Настройки/}).click();
  await expect(page.getByText(/Export progress|Экспорт прогресса/)).toBeVisible();await expect(page.getByText(/Import progress|Импорт прогресса/)).toBeVisible();
  const downloadPromise=page.waitForEvent('download');await page.getByRole('button',{name:/Export|Экспортировать/}).click();expect((await downloadPromise).suggestedFilename()).toBe('abilka-progress.json');
- await page.getByRole('button',{name:'RU'}).click();await expect(page.getByRole('button',{name:'EN'})).toBeVisible();await expect(page.getByText(/Export progress/)).toBeVisible();await page.getByRole('button',{name:'Toggle theme'}).click();
+ await page.getByRole('button',{name:'RU'}).click();await expect(page.getByRole('button',{name:'EN',exact:true})).toBeVisible();await expect(page.getByText(/Export progress/)).toBeVisible();await page.getByRole('button',{name:'Toggle theme'}).click();
  const incoming={progress:{done:['imported'],bookmarks:['q'],attempts:[],theme:'dark',lang:'en'}};await page.locator('input[type=file]').setInputFiles({name:'import.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(incoming))});
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dql-progress')||'{}').done)).toEqual(['imported']);
 });
