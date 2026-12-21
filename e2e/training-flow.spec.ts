@@ -7,7 +7,7 @@ test('E01/E20 first entrance and responsive navigation across required viewports
  for(const [width,height] of [[360,800],[390,844],[768,1024],[1440,900]]){
   await page.setViewportSize({width,height});await cleanGuest(page);await page.goto('./');
   await expect(page.getByText(/Гостевой профиль|Guest profile/)).toBeVisible();
-  if(width<=760) await page.getByRole('button',{name:'Menu'}).click();
+  if(width<=760) await page.getByRole('button',{name:/Menu|Открыть меню|Open menu/}).click();
   await page.getByRole('button',{name:/База знаний|Knowledge base/}).click();await expect(page.getByRole('heading',{name:/База знаний|Knowledge base/,level:2})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
  }
@@ -16,7 +16,7 @@ test('E01/E20 first entrance and responsive navigation across required viewports
 
 test('E02-E10 config, hint, incorrect answer, skip, pause/resume, timer, results and storage',async({page})=>{
  await cleanGuest(page);await page.setViewportSize({width:390,height:844});await page.goto('./');
- await page.getByRole('button',{name:'Menu'}).click();
+ await page.getByRole('button',{name:/Menu|Открыть меню|Open menu/}).click();
  await page.getByRole('button',{name:/Тренировка|Practice/}).click();
  await expect(page.getByText(/Unique questions|Уникальных заданий/)).toBeVisible();
  await page.getByRole('button',{name:/Start practice|Начать тренировку/}).click();
