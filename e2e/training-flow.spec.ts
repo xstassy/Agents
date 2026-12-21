@@ -6,8 +6,8 @@ test('E01/E20 first entrance and responsive navigation across required viewports
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  for(const [width,height] of [[360,800],[390,844],[768,1024],[1024,900],[1280,900],[1440,900]]){
   await page.setViewportSize({width,height});await cleanGuest(page);await page.goto('./');
-  await expect(page.getByText(/Гостевой профиль|Guest profile/)).toBeVisible();
   if(width<=760) await page.getByRole('button',{name:/Menu|Открыть меню|Open menu/}).click();
+  await expect(page.getByText(/Гостевой режим · на этом устройстве|Guest mode · this device/)).toBeVisible();
   await page.getByRole('button',{name:/База знаний|Knowledge base/}).click();await expect(page.getByRole('heading',{name:/База знаний|Knowledge base/,level:2})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
  }
