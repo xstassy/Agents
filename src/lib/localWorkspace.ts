@@ -1,0 +1,5 @@
+const WORKSPACE_KEYS=['dql-progress','abilka-training-settings-v1','abilka-active-session-v1','abilka-session-history-v1','abilka-diagnostic-settings-v1','abilka-active-diagnostic-v1','abilka-diagnostics-v1','abilka-sidebar-collapsed-v1','abilka-onboarding-choice-v1','abilka-manual-level-v1'];
+const snapshotKey=(id:string|null)=>`abilka-workspace-v1:${id??'guest'}`;
+export function readWorkspace(id:string|null){try{return JSON.parse(localStorage.getItem(snapshotKey(id))||'{}') as Record<string,string>}catch{return{}}}
+export function switchWorkspace(from:string|null,to:string|null){if(from===to)return;const current:Record<string,string>={};for(const key of WORKSPACE_KEYS){const value=localStorage.getItem(key);if(value!==null)current[key]=value;}localStorage.setItem(snapshotKey(from),JSON.stringify(current));for(const key of WORKSPACE_KEYS)localStorage.removeItem(key);const next=readWorkspace(to);for(const [key,value] of Object.entries(next))if(WORKSPACE_KEYS.includes(key))localStorage.setItem(key,value);}
+export function workspaceDataKeys(){return [...WORKSPACE_KEYS]}
